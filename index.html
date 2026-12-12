@@ -61,10 +61,10 @@
     .persona ul { margin: 0; padding-left: 1.1em; }
     .persona li { margin-bottom: .15em; }
     .persona p { margin: 0 0 .5em; }
-    .persona .volto { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .persona .volto { display: flex; flex-direction: column; align-items: center; gap: 12px; }
     .persona .volto img { width: 170px; height: 170px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; border: 4px solid var(--acc-chiaro); }
     .persona .nuvola { position: relative; margin: 0; background: var(--acc-chiaro); color: var(--acc); border-radius: 18px; padding: 12px 16px; font-style: italic; font-size: 1.02rem; line-height: 1.35; }
-    .persona .nuvola::before { content: ""; position: absolute; top: -9px; left: 60px; border: 9px solid transparent; border-top: 0; border-bottom-color: var(--acc-chiaro); }
+    .persona .nuvola::before { content: ""; position: absolute; top: -9px; left: 50%; margin-left: -9px; border: 9px solid transparent; border-top: 0; border-bottom-color: var(--acc-chiaro); }
     .persona .pillole { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: center; margin: 1em 0; }
     .persona .pillole dt { color: var(--ink-2); }
     .persona .pillole dd { margin: 0; justify-self: start; background: var(--acc); color: #fff; border-radius: 999px; padding: 2px 12px; font-weight: 600; }
@@ -395,7 +395,7 @@
             <div class="cursore" style="--v:25%"><span>Preoccupata</span><div class="pista" role="img" aria-label="Più preoccupata che serena: 25 su 100"><i></i></div><span>Serena</span></div>
             <div class="cursore" style="--v:25%"><span>Disorientata</span><div class="pista" role="img" aria-label="Più disorientata che informata: 25 su 100"><i></i></div><span>Informata</span></div>
             <div class="cursore" style="--v:30%"><span>Sfiduciata</span><div class="pista" role="img" aria-label="Verso le istituzioni più sfiduciata che fiduciosa: 30 su 100"><i></i></div><span>Fiduciosa</span></div>
-            <div class="cursore" style="--v:10%"><span>Coinvolta</span><div class="pista" role="img" aria-label="Molto coinvolta: 10 su 100, dove 100 è distaccata"><i></i></div><span>Distaccata</span></div>
+            <div class="cursore" style="--v:90%"><span>Distaccata</span><div class="pista" role="img" aria-label="Molto coinvolta: 90 su 100"><i></i></div><span>Coinvolta</span></div>
             <h4>Cultura digitale e conoscenza del tema</h4>
             <p class="scala"><span>Bassa</span><span>Alta</span></p>
             <div class="barra" style="--v:75%"><span>Internet</span><div class="pista" role="img" aria-label="75 su 100"><i></i></div></div>
@@ -481,11 +481,11 @@
             <ul class="dispositivi">
               <li class="si"><svg><use href="#ico-desktop"/></svg><span>Desktop</span></li>
               <li class="si"><svg><use href="#ico-laptop"/></svg><span>Laptop</span></li>
-              <li class="si"><svg><use href="#ico-smartphone"/></svg><span>Smartphone (solo titoli)</span></li>
+              <li class="si"><svg><use href="#ico-smartphone"/></svg><span>Smartphone</span></li>
               <li class="no"><svg><use href="#ico-tablet"/></svg><span>Tablet</span></li>
             </ul>
             <h4>Stato d'animo verso il tema</h4>
-            <div class="cursore" style="--v:20%"><span>Interessato</span><div class="pista" role="img" aria-label="Interessato: 20 su 100, dove 100 è indifferente"><i></i></div><span>Indifferente</span></div>
+            <div class="cursore" style="--v:80%"><span>Indifferente</span><div class="pista" role="img" aria-label="Interessato: 80 su 100"><i></i></div><span>Interessato</span></div>
             <div class="cursore" style="--v:45%"><span>Sulla difensiva</span><div class="pista" role="img" aria-label="Tra sulla difensiva e aperto: 45 su 100"><i></i></div><span>Aperto</span></div>
             <div class="cursore" style="--v:30%"><span>Sotto pressione</span><div class="pista" role="img" aria-label="Più sotto pressione che tranquillo: 30 su 100"><i></i></div><span>Tranquillo</span></div>
             <div class="cursore" style="--v:55%"><span>Scettico sui dati</span><div class="pista" role="img" aria-label="Tra scettico e fiducioso verso i dati: 55 su 100"><i></i></div><span>Fiducioso</span></div>
