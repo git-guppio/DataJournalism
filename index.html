@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stessa età, diverse opportunità – Relazione sulle scelte tecniche e comunicative</title>
+  <meta name="description" content="Documento A dell'elaborato finale di Data Journalism and Storytelling: scelte tecniche e comunicative del progetto basato sull'indice ITAMI.">
+  <link rel="stylesheet" href="css/stile.css">
+  <style>
+    .relazione { max-width: var(--maxw); margin: 0 auto; padding: 0 20px 6vh; display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 48px; font-size: 16.5px; }
+    .relazione header.intestazione { grid-column: 1 / -1; padding: 3vh 0 1vh; max-width: 860px; }
+    .relazione .kicker { color: var(--ink-2); font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; }
+    .relazione h1 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); line-height: 1.1; margin: .35em 0 .2em; }
+    .relazione .sottotitolo-doc { font-size: 1.2rem; color: var(--ink-2); margin: 0 0 .8em; }
+    .relazione .meta { font-size: .9rem; color: var(--ink-2); }
+    nav.indice { position: sticky; top: 16px; align-self: start; font-size: .88rem; max-height: calc(100vh - 32px); overflow-y: auto; }
+    nav.indice p { font-weight: 650; margin: 0 0 .4em; }
+    nav.indice ol { margin: 0; padding-left: 1.4em; }
+    nav.indice li { margin: .25em 0; }
+    nav.indice a { text-decoration: none; color: var(--ink-2); }
+    nav.indice a:hover { color: var(--accent); }
+    article { max-width: 860px; min-width: 0; }
+    article section { padding-top: 2.2em; }
+    article h2 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 .2em; }
+    article h2 .domanda { font-weight: 400; color: var(--ink-2); font-style: italic; font-size: 1.1rem; }
+    article h3 { font-size: 1.12rem; margin: 1.4em 0 .4em; }
+    article ul, article ol { padding-left: 1.3em; }
+    article li { margin-bottom: .3em; }
+    .sintesi { background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: 12px; padding: 16px 22px; margin-top: 1em; }
+    .sintesi p:last-child { margin-bottom: 0; }
+    .tab-wrap { overflow-x: auto; margin: .8em 0 1.2em; }
+    article table { border-collapse: collapse; width: 100%; font-size: .9rem; background: var(--surface); }
+    article th, article td { border-bottom: 1px solid var(--grid); padding: 7px 10px; text-align: left; vertical-align: top; }
+    article th { background: #eeede8; font-weight: 650; }
+    article td.c, article th.c { text-align: center; }
+    article td.n, article th.n { text-align: right; font-variant-numeric: tabular-nums; }
+    figure.cattura { margin: 1.2em 0 1.6em; }
+    figure.cattura img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+    figure.cattura figcaption { font-size: .85rem; color: var(--ink-2); margin-top: .5em; }
+    .coppia { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    .tripla { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
+    .tripla figure.cattura, .coppia figure.cattura { margin: 0; }
+    .coppia.smartphone { grid-template-columns: repeat(2, minmax(0, 300px)); }
+    .campioni { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: .85rem; color: var(--ink-2); margin: .6em 0 1em; }
+    .campioni span { display: inline-flex; align-items: center; gap: 6px; }
+    .campioni i { width: 18px; height: 18px; border-radius: 4px; display: inline-block; border: 1px solid var(--border); }
+    .rif { color: var(--muted); font-size: .85em; }
+    .spunta { color: #006300; font-weight: 700; }
+    .link-prodotti { display: flex; flex-wrap: wrap; gap: 10px; margin: 1em 0 0; }
+    /* Schede personas (§5): tre colonne come l'esempio "Diane", contenuti AgID e del corso */
+    .persona { --acc: #a8432a; --acc-chiaro: #fbe9e2; container-type: inline-size; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; margin: 1.2em 0 1.4em; font-size: .9rem; }
+    .persona.marco { --acc: #2d5277; --acc-chiaro: #e4ecf5; }
+    .persona .griglia { display: grid; grid-template-columns: 1fr; gap: 18px 28px; }
+    @container (min-width: 540px) { .persona .griglia { grid-template-columns: 1fr 1fr; } .persona .col3 { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-content: start; } .persona .col3 > h4:first-child, .persona .col3 > .dispositivi { grid-column: 1 / -1; } }
+    @container (min-width: 780px) { .persona .griglia { grid-template-columns: 1.1fr 1fr 1fr; } .persona .col3 { grid-column: auto; display: block; } }
+    .persona h3.nome { font-size: 2rem; line-height: 1.05; margin: 0; }
+    .persona h3.nome span { color: var(--acc); }
+    .persona .ruolo { color: var(--ink-2); margin: .3em 0 .9em; }
+    .persona h4 { font-size: .92rem; margin: 1.1em 0 .35em; color: var(--ink); }
+    .persona .col2 > h4:first-child, .persona .col3 > h4:first-child, .persona .bio h4 { margin-top: 0; }
+    .persona ul { margin: 0; padding-left: 1.1em; }
+    .persona li { margin-bottom: .15em; }
+    .persona p { margin: 0 0 .5em; }
+    .persona .volto { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .persona .volto img { width: 170px; height: 170px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; border: 4px solid var(--acc-chiaro); }
+    .persona .nuvola { position: relative; margin: 0; background: var(--acc-chiaro); color: var(--acc); border-radius: 18px; padding: 12px 16px; font-style: italic; font-size: 1.02rem; line-height: 1.35; }
+    .persona .nuvola::before { content: ""; position: absolute; top: -9px; left: 60px; border: 9px solid transparent; border-top: 0; border-bottom-color: var(--acc-chiaro); }
+    .persona .pillole { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: center; margin: 1em 0; }
+    .persona .pillole dt { color: var(--ink-2); }
+    .persona .pillole dd { margin: 0; justify-self: start; background: var(--acc); color: #fff; border-radius: 999px; padding: 2px 12px; font-weight: 600; }
+    .persona .bio { background: var(--acc-chiaro); border-radius: 16px 48px 16px 16px; padding: 14px 18px; }
+    .persona .bio p:last-child { margin-bottom: 0; }
+    .persona .tag-lista { display: flex; flex-wrap: wrap; gap: 6px; }
+    .persona .tag { border: 1.5px solid var(--acc); color: var(--acc); border-radius: 999px; padding: 1px 10px; font-weight: 600; font-size: .85rem; }
+    .persona .dispositivi { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; }
+    .persona .dispositivi li { font-size: .75rem; color: var(--ink-2); position: relative; padding-top: 2px; }
+    .persona .dispositivi svg { display: block; width: 34px; height: 34px; margin: 0 auto 2px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+    .persona .dispositivi li.si { color: var(--acc); font-weight: 600; }
+    .persona .dispositivi li.no { opacity: .45; }
+    .persona .dispositivi li::after { content: ""; display: block; width: 9px; height: 9px; margin: 4px auto 0; border-radius: 50%; border: 1.5px solid currentColor; }
+    .persona .dispositivi li.si::after { background: currentColor; }
+    .persona .pista { position: relative; height: 10px; border-radius: 999px; background: #fff; border: 1.5px solid var(--acc); }
+    .persona .cursore { display: grid; grid-template-columns: 7.4em 1fr 5.6em; align-items: center; gap: 6px; font-size: .78rem; color: var(--ink-2); margin: 6px 0; }
+    .persona .cursore span:last-child { text-align: right; }
+    .persona .cursore i { position: absolute; top: 50%; left: var(--v); width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--acc); }
+    .persona .barra { display: grid; grid-template-columns: 9.5em 1fr; align-items: center; gap: 8px; font-size: .8rem; color: var(--ink-2); margin: 5px 0; }
+    .persona .barra i { position: absolute; inset: 0 auto 0 0; width: var(--v); border-radius: 999px; background: var(--acc); }
+    .persona .scala { display: flex; justify-content: space-between; margin: -.2em 0 .2em 9.5em; padding-left: 8px; font-size: .72rem; color: var(--muted); }
+    .persona .gancio { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px 22px; border-top: 3px solid var(--acc); background: var(--acc-chiaro); border-radius: 0 0 12px 12px; padding: 12px 16px; }
+    .persona .gancio h4 { margin-top: 0; color: var(--acc); }
+    .persona .gancio p { margin: 0; }
+    @media (max-width: 900px) {
+      .relazione { grid-template-columns: 1fr; gap: 0; }
+      nav.indice { position: static; max-height: none; border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; background: var(--surface); }
+      .coppia, .tripla { grid-template-columns: 1fr; }
+    }
+    @media print {
+      nav.indice, .topbar .link-dossier { display: none; }
+      .relazione { display: block; font-size: 11pt; }
+      article { max-width: none; }
+      article section { break-inside: auto; }
+      figure.cattura, table, .persona { break-inside: avoid; }
+      .persona, .persona * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      a { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <img src="img/logo_tor_vergata.png" alt="Università degli Studi di Roma Tor Vergata">
+  <span class="link-dossier"><a href="genitori.html">Storia per i genitori</a> · <a href="decisori.html">Dossier per i decisori</a></span>
+</header>
+
+<div class="relazione">
+
+  <header class="intestazione">
+    <div class="kicker">Documento A · Relazione sulle scelte tecniche e comunicative</div>
+    <h1>Stessa età, diverse opportunità</h1>
+    <p class="sottotitolo-doc">Il territorio letto attraverso l'Indice Territoriale a Misura d'Infanzia (ITAMI)</p>
+    <p class="meta">Luca Abrusci · Master in Data Science, Università degli Studi di Roma "Tor Vergata" · Data Journalism and Storytelling, a.a. 2025-2026</p>
+  </header>
+
+  <nav class="indice" aria-label="Indice">
+    <p>Indice</p>
+    <ol start="0">
+      <li><a href="#sintesi">Sintesi</a></li>
+      <li><a href="#tipo">Tipo di progetto</a></li>
+      <li><a href="#contesto">Contesto e archetipo</a></li>
+      <li><a href="#obiettivi">Obiettivi e KPI</a></li>
+      <li><a href="#fonti">Fonti dati ed elaborazioni</a></li>
+      <li><a href="#pubblico">Pubblico: personas e UIF</a></li>
+      <li><a href="#tono">Tone of voice</a></li>
+      <li><a href="#media">Media</a></li>
+      <li><a href="#cta">Call to action</a></li>
+      <li><a href="#storia">La storia</a></li>
+      <li><a href="#visualizzazioni">Scelte di visualizzazione</a></li>
+      <li><a href="#verifica">Verifica finale</a></li>
+      <li><a href="#bibliografia">Fonti e bibliografia</a></li>
+    </ol>
+  </nav>
+
+  <article>
+
+    <!-- 0 -->
+    <section id="sintesi" style="padding-top:0">
+      <h2>0. Sintesi</h2>
+      <div class="sintesi">
+        <p><strong>Domanda:</strong> le regioni italiane offrono ai bambini le stesse risorse per crescere?</p>
+        <p><strong>Messaggio chiave:</strong> dove un bambino nasce conta, e le risorse contano solo se sono <strong>equilibrate</strong>: un buon nido non compensa la mancanza di un parco o di un pediatra.</p>
+        <p><strong>Prodotti (documento B):</strong> una storia scorrevole per i genitori e un dossier per i decisori pubblici, con la stessa voce narrante, una pediatra di fantasia, e gli stessi dati.</p>
+      </div>
+      <p class="link-prodotti">
+        <a class="btn" href="genitori.html">Apri la storia per i genitori</a>
+        <a class="btn secondario" href="decisori.html">Apri il dossier per i decisori</a>
+      </p>
+      <p>Il titolo, comune a tutti i prodotti, esprime il messaggio e non solo l'argomento. Parla di <em>opportunità</em> perché l'indice misura risorse, non esiti. Non usa gergo tecnico ed è leggibile da smartphone. Il sottotitolo cambia con il lettore:</p>
+      <ul>
+        <li>genitori: <em>Quanto è a misura di bambino la regione in cui vivi?</em>, una domanda in "tu" che riprende il nome dell'indice in parole quotidiane e anticipa il quiz finale;</li>
+        <li>decisori: <em>Dati e priorità per le politiche per l'infanzia</em>;</li>
+        <li>questa relazione: <em>Il territorio letto attraverso l'Indice Territoriale a Misura d'Infanzia (ITAMI)</em>.</li>
+      </ul>
+    </section>
+
+    <!-- 1 -->
+    <section id="tipo">
+      <h2>1. Tipo di progetto <span class="domanda">– Di cosa parlo?</span></h2>
+      <p>Il progetto si basa su una <strong>banca dati propria</strong>: l'indice composito regionale ITAMI, costruito dall'autore per un altro esame del Master e riusato <strong>in accordo con i docenti</strong>. L'indice misura quanto il territorio sia "abilitante" per i minori di 0-14 anni, cioè quante <strong>risorse</strong> offre (servizi, ambiente, sicurezza, cultura). Non misura gli esiti individuali.</p>
+      <p>Il tema si collega ai framework ufficiali: ai domini BES Salute, Istruzione, Ambiente, Patrimonio culturale e Qualità dei servizi, e agli SDGs 3, 4, 10 e 11. I sotto-temi sono 4 domini e 12 indicatori.</p>
+      <div class="tab-wrap"><table>
+        <thead><tr><th>Dominio</th><th>Indicatori</th><th>Codici</th></tr></thead>
+        <tbody>
+          <tr><td>Sicurezza e salute</td><td>Morti e feriti di 0-14 anni investiti come pedoni; speranza di vita alla nascita; qualità dell'aria (PM2.5)</td><td>SICU_1–3</td></tr>
+          <tr><td>Spazio urbano</td><td>Verde urbano; piste ciclabili; trasporto pubblico locale</td><td>URB_1–3</td></tr>
+          <tr><td>Servizi</td><td>Posti nei nidi; qualità del sistema scolastico 3-14 anni; bambini per pediatra</td><td>SERV_1–3</td></tr>
+          <tr><td>Tempo libero</td><td>Associazioni sportive e non profit; biblioteche; musei</td><td>LIB_1–3</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Il focus: una struttura "a imbuto"</h3>
+      <p>Mostrare 12 indicatori a un genitore sarebbe informazione, non messaggio. Le lezioni chiedono di distinguere i due, di evitare il sovraccarico cognitivo e di togliere il rumore: "se si vuole parlare a tutti non si parla a nessuno". Per questo la storia per i genitori procede per restringimenti successivi:</p>
+      <ol>
+        <li><strong>il quadro</strong> (aggancio): l'indice complessivo, con mappa e classifica. Dove nasci conta;</li>
+        <li><strong>il perché</strong>, in parole semplici: le risorse non si compensano. Una sola visualizzazione d'insieme mostra gli squilibri;</li>
+        <li><strong>lo zoom</strong>, il cuore emotivo: tre indicatori "da pediatra", concreti e vicini alla vita delle famiglie.
+          <ul>
+            <li><strong>Il nido:</strong> da 48,4 posti ogni 100 bambini in Umbria a 15,4 in Campania.</li>
+            <li><strong>Il pediatra:</strong> da 822 bambini per pediatra in Toscana a 1.302 in Piemonte. È un dato che rompe lo stereotipo Nord-Sud ed evita di banalizzare il divario.</li>
+            <li><strong>Il parco:</strong> da 319 m² di verde per abitante in Trentino-Alto Adige a 10,8 in Puglia.</li>
+          </ul></li>
+        <li><strong>la chiusura</strong>: cosa può fare ciascuno (call to action).</li>
+      </ol>
+      <p>I decisori hanno un prodotto proprio (§7), costruito sugli stessi dati ma con un ordine diverso: prima il messaggio, poi gli squilibri, poi le priorità di ogni regione.</p>
+    </section>
+
+    <!-- 2 -->
+    <section id="contesto">
+      <h2>2. Contesto e archetipo comunicativo <span class="domanda">– Chi sono?</span></h2>
+      <ul>
+        <li><strong>Emittente: una pediatra di fantasia, la Dott.ssa Elena Ferri</strong>, pediatra di libera scelta da vent'anni, che ha lavorato al Sud e al Nord. L'autore si immedesima in lei, come nell'esempio, citato a lezione, dello studente che aveva scritto nei panni del preside di una scuola.
+          <ul>
+            <li>Per le famiglie il pediatra è la figura di fiducia per eccellenza.</li>
+            <li>Ha competenza sulla salute del bambino ma non è un'istituzione: può parlare con autorevolezza senza tono burocratico.</li>
+            <li>È credibile anche verso i decisori, come testimone dal territorio.</li>
+            <li>Il personaggio è dichiarato come fittizio in entrambi i prodotti; non si usano nomi o loghi di enti reali.</li>
+          </ul></li>
+        <li><strong>Mediatore:</strong> l'autore, che traduce l'analisi statistica nella voce della pediatra.</li>
+        <li><strong>Contesto:</strong> divulgazione generalista, con un livello di approfondimento per chi deve prendere decisioni.</li>
+        <li><strong>Archetipo principale: Angelo custode</strong> (protezione). La pediatra si prende cura dei bambini, ispira fiducia e continuità.</li>
+        <li><strong>Archetipo secondario: Saggio</strong> (comprensione). Fonti ufficiali, metodo trasparente, dati verificabili.</li>
+      </ul>
+      <p>I due archetipi insieme danno l'equilibrio tra emozione e razionalità richiesto a lezione. Nella storia per i genitori prevale l'Angelo custode, nel dossier per i decisori il Saggio.</p>
+    </section>
+
+    <!-- 3 -->
+    <section id="obiettivi">
+      <h2>3. Obiettivi e KPI <span class="domanda">– Perché?</span></h2>
+      <p><strong>Macro-obiettivo: creare consapevolezza.</strong> Il luogo in cui un bambino nasce e cresce condiziona le risorse a sua disposizione, e le risorse contano solo se sono equilibrate.</p>
+      <p>Si ipotizza la pubblicazione a gennaio 2027, con misura dei risultati a tre mesi (30 aprile 2027). I valori sono <strong>simulati ma plausibili</strong> per una pagina divulgativa promossa con canali organici.</p>
+      <div class="tab-wrap"><table>
+        <thead><tr><th>Obiettivo (O)</th><th>Risultato chiave (KR), SMART</th><th>KPI e strumento</th><th>Baseline</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="2"><strong>O1.</strong> Far conoscere ai genitori il divario territoriale nelle risorse per l'infanzia</td><td>KR1.1 Raggiungere <strong>15.000 visitatori unici</strong> entro il 30/04/2027</td><td>Visitatori unici (analytics della pagina)</td><td>0 (nuova pagina)</td></tr>
+          <tr><td>KR1.2 Portare dal <strong>25%</strong> al <strong>60%</strong> la quota di lettori che sa dire se la propria regione è sopra o sotto la media</td><td>Quiz all'inizio e alla fine della storia, con la stessa domanda</td><td>25% (stima simulata da un sondaggio pilota su 50 genitori)</td></tr>
+          <tr><td rowspan="2"><strong>O2.</strong> Far comprendere il messaggio "le risorse non si compensano"</td><td>KR2.1 Almeno il <strong>40%</strong> dei visitatori arriva in fondo alla storia</td><td>Profondità di scorrimento</td><td>–</td></tr>
+          <tr><td>KR2.2 Tempo medio sulla pagina di almeno <strong>3 minuti</strong></td><td>Tempo medio di permanenza</td><td>–</td></tr>
+          <tr><td><strong>O3.</strong> Portare i dati ai decisori</td><td>KR3.1 <strong>300 download</strong> delle schede regionali e <strong>20 contatti</strong> di amministratori o consiglieri entro il 30/04/2027</td><td>Clic su "Scarica la scheda" e "Scarica i dati"; email ricevute; citazioni in atti o stampa locale</td><td>0</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li>I KPI misurano sia l'<strong>efficacia</strong> (quiz, scorrimento, tempo) sia la <strong>diffusione</strong> (visitatori, download): un solo indicatore sarebbe fuorviante.</li>
+        <li>Il quiz ripetuto prima e dopo la storia misura direttamente l'aumento di consapevolezza, cioè il macro-obiettivo.</li>
+        <li>Nelle pagine i punti di misura (risposte al quiz, download, condivisioni) sono già predisposti nel codice; in una pubblicazione reale andrebbero collegati a uno strumento di analytics.</li>
+      </ul>
+    </section>
+
+    <!-- 4 -->
+    <section id="fonti">
+      <h2>4. Fonti dati e loro elaborazioni</h2>
+
+      <h3>4.1 Fonti</h3>
+      <p>Tutti i dati vengono da fonti ufficiali del Sistema statistico nazionale e si riferiscono all'<strong>anno 2023</strong>, per le 20 regioni (più le Province autonome di Trento e Bolzano nei dati originali).</p>
+      <div class="tab-wrap"><table>
+        <thead><tr><th>Indicatore</th><th>Fonte</th></tr></thead>
+        <tbody>
+          <tr><td>SICU_1 Morti e feriti 0-14 anni investiti come pedoni</td><td>Istat, <a href="https://www.istat.it/comunicato-stampa/incidenti-stradali-in-italia-2023/">Incidenti stradali in Italia 2023</a></td></tr>
+          <tr><td>SICU_2 Speranza di vita; URB_1 Verde urbano; URB_3 Trasporto pubblico locale; SERV_2 Partecipazione alla scuola dell'infanzia e competenze INVALSI</td><td>Istat, <a href="https://www.istat.it/notizia/bes-dei-territori-edizione-2025/">BES dei territori, edizione 2025</a></td></tr>
+          <tr><td>SICU_3 PM2.5: % di misurazioni giornaliere oltre il valore di riferimento OMS, nei capoluoghi</td><td>Istat, BES – Rapporto nazionale</td></tr>
+          <tr><td>URB_2 Piste ciclabili</td><td>Istat, <a href="https://www.istat.it/wp-content/uploads/2025/07/MOBILITA_URBANA_2023.xlsx">Dati ambientali nelle città – Mobilità urbana 2023</a></td></tr>
+          <tr><td>SERV_1 Posti nei nidi</td><td>Istat, <a href="https://www.istat.it/wp-content/uploads/2026/02/tavole_nidi_2023.xlsx">Offerta di nidi e servizi integrativi per la prima infanzia 2023</a></td></tr>
+          <tr><td>SERV_3 Bambini per pediatra</td><td>Ministero della Salute, <a href="https://www.salute.gov.it/new/it/pubblicazione/annuario-statistico-del-servizio-sanitario-nazionale-anno-2023/">Annuario statistico del SSN 2023</a></td></tr>
+          <tr><td>LIB_1 Associazioni sportive e non profit</td><td>Istat, <a href="https://www.istat.it/wp-content/uploads/2025/10/REPORT-NON-PROFIT-2023.pdf">Report Non Profit 2023</a></td></tr>
+          <tr><td>LIB_2 Biblioteche; LIB_3 Musei</td><td>Istat, <a href="https://noi-italia.istat.it/home.php">Noi Italia</a></td></tr>
+          <tr><td>Denominatore di SICU_1 (aggiunto per questo elaborato)</td><td>Istat, <a href="https://demo.istat.it/">Popolazione residente per età al 1° gennaio 2023 (POSAS)</a></td></tr>
+          <tr><td>Confini regionali per la mappa</td><td>openpolis, geojson-italy (licenza CC-BY 4.0)</td></tr>
+        </tbody>
+      </table></div>
+      <p class="rif">Date di estrazione: i dati dei 12 indicatori provengono dal file del lavoro originale (aggiornato il 9/6/2026); la popolazione POSAS è stata scaricata il 24/11/2026 e i confini regionali il 25/11/2026.</p>
+
+      <h3>4.2 Qualità dei dati</h3>
+      <p>Le fonti sono ufficiali e documentate da metadati. La tabella riassume la valutazione secondo le sei dimensioni della qualità del framework europeo.</p>
+      <div class="tab-wrap"><table>
+        <thead><tr><th>Dimensione</th><th>Valutazione</th></tr></thead>
+        <tbody>
+          <tr><td>Pertinenza</td><td>Indicatori scelti per misurare risorse rivolte ai minori; per SERV_3 il denominatore è la popolazione 0-14, coerente con il target</td></tr>
+          <tr><td>Accuratezza e affidabilità</td><td>Rilevazioni e archivi Istat e ministeriali; i numeri piccoli (incidenti nelle regioni piccole) sono instabili (limite L4)</td></tr>
+          <tr><td>Tempestività e puntualità</td><td>Un unico anno di riferimento, il 2023, il più recente comune a tutti gli indicatori</td></tr>
+          <tr><td>Accessibilità e chiarezza</td><td>Dati aperti e scaricabili; il dossier rende disponibili tutti i valori in tabella e in CSV</td></tr>
+          <tr><td>Comparabilità</td><td>Stesse definizioni per tutte le regioni; alcuni indicatori si riferiscono ai soli capoluoghi (limite L2)</td></tr>
+          <tr><td>Coerenza</td><td>Valori INVALSI verificati con il BES dei territori 2025; la fonte del PM2.5 è stata verificata e confermata (limite L1)</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>4.3 Dai dati grezzi alla visualizzazione</h3>
+      <ol>
+        <li><strong>Grezzi:</strong> 12 indicatori per 20 regioni e 2 Province autonome, anno 2023.</li>
+        <li><strong>Ordinati:</strong> unità di misura e polarità per ogni indicatore; dati INVALSI del Trentino-Alto Adige imputati come media delle due Province autonome; codici uniformati.</li>
+        <li><strong>Organizzati:</strong>
+          <ul>
+            <li>sub-indice per la qualità della scuola (SERV_2), con normalizzazione Min-Max 70-130 e aggregazione Mazziotta-Pareto;</li>
+            <li>SICU_1 trasformato in <strong>tasso per 100.000 residenti di 0-14 anni</strong> (§4.4);</li>
+            <li>standardizzazione in z-score con media 100 e deviazione standard 10. Per i tre indicatori a polarità negativa (incidenti, PM2.5, bambini per pediatra) la scala è invertita, così valori alti indicano sempre una situazione migliore;</li>
+            <li>aggregazione con l'<strong>indice di Mazziotta-Pareto (MPI)</strong>: la media dei 12 valori viene ridotta in proporzione alla loro variabilità. L'indice è <strong>non compensativo</strong>: una regione squilibrata è penalizzata rispetto a una con la stessa media ma risorse omogenee. Questa proprietà è il cuore del messaggio.</li>
+          </ul></li>
+        <li><strong>Presentati visivamente:</strong> vedi §10.</li>
+      </ol>
+      <p><strong>Riproducibilità.</strong> Lo script Python <code>analisi/ricalcolo_itami.py</code> replica esattamente il calcolo originale (scarto massimo 0,0000 sull'indice), poi applica la correzione. Lo script <code>analisi/esporta_dati_web.py</code> prepara i dati per le pagine web.</p>
+
+      <h3>4.4 Correzione di SICU_1 e impatto sui risultati</h3>
+      <p>Nel lavoro originale SICU_1 era un <strong>valore assoluto</strong> (Lombardia 318 casi, Molise 0), che penalizzava le regioni più popolose. Rapportato ai residenti di 0-14 anni, il valore peggiore diventa quello della Liguria (54,1 ogni 100.000), mentre la Lombardia scende a 24,9, in linea con la media.</p>
+      <div class="tab-wrap"><table>
+        <thead><tr><th>Regione</th><th class="n">ITAMI originale (posto)</th><th class="n">ITAMI corretto (posto)</th></tr></thead>
+        <tbody>
+          <tr><td>Trentino-Alto Adige</td><td class="n">107,07 (1)</td><td class="n"><strong>105,90 (1)</strong></td></tr>
+          <tr><td>Valle d'Aosta</td><td class="n">104,96 (2)</td><td class="n"><strong>104,29 (2)</strong></td></tr>
+          <tr><td>Umbria</td><td class="n">104,36 (3)</td><td class="n"><strong>103,69 (3)</strong></td></tr>
+          <tr><td>Lombardia</td><td class="n">97,50 (14)</td><td class="n"><strong>100,62 (9)</strong> ▲ 5</td></tr>
+          <tr><td>Liguria</td><td class="n">100,87 (9)</td><td class="n"><strong>97,88 (15)</strong> ▼ 6</td></tr>
+          <tr><td>Calabria</td><td class="n">94,24 (18)</td><td class="n"><strong>94,49 (18)</strong></td></tr>
+          <tr><td>Sicilia</td><td class="n">90,70 (19)</td><td class="n"><strong>91,21 (19)</strong></td></tr>
+          <tr><td>Campania</td><td class="n">90,57 (20)</td><td class="n"><strong>91,16 (20)</strong></td></tr>
+        </tbody>
+      </table></div>
+      <p>La struttura del divario resta confermata: le prime 4 e le ultime 4 regioni non cambiano, si spostano le regioni intermedie. Il dossier mostra la correzione in un grafico dedicato, per trasparenza sul metodo.</p>
+
+      <h3>4.5 Limiti dichiarati</h3>
+      <div class="tab-wrap"><table>
+        <thead><tr><th>#</th><th>Limite</th><th>Come è gestito nella comunicazione</th></tr></thead>
+        <tbody>
+          <tr><td>L1</td><td>PM2.5: la fonte è il BES nazionale ("% di misurazioni giornaliere valide superiori al valore di riferimento OMS, nei comuni capoluogo"), non l'indicatore omonimo del BES dei territori</td><td>Non usato negli zoom; etichetta esplicita nei grafici</td></tr>
+          <tr><td>L2</td><td>Verde urbano, trasporto pubblico, piste ciclabili e PM2.5 si riferiscono ai comuni capoluogo</td><td>Nota nei grafici ("dati riferiti ai capoluoghi")</td></tr>
+          <tr><td>L3</td><td>Indice relativo (100 = media delle regioni), con forbice 91–106: dice come sta una regione rispetto alle altre, non se le risorse bastano</td><td>Per i genitori, comunicazione per <strong>fasce</strong> (sopra, in linea, sotto la media); valori assoluti negli zoom; nel dossier, avviso che differenze di 1-2 punti non sono significative</td></tr>
+          <tr><td>L4</td><td>Numeri piccoli: in Molise e Valle d'Aosta i bambini investiti sono 0 e 3</td><td>Cautela nel commentare singole regioni piccole; limite dichiarato nel dossier</td></tr>
+          <tr><td>L5</td><td>Un solo anno (2023)</td><td>Dichiarato; le serie storiche sono un possibile sviluppo</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- 5 -->
+    <section id="pubblico">
+      <h2>5. Pubblico di riferimento: personas e UIF <span class="domanda">– A chi?</span></h2>
+      <p>Due target: i <strong>genitori</strong> e i <strong>decisori pubblici</strong>, ciascuno descritto da una scheda personas. Le personas sono verosimili e costruite dall'autore. La struttura riprende il Modello Personas di Designers Italia (AgID), impaginato in tre colonne: chi è la persona; che cosa cerca e come si informa; dispositivi, stato d'animo e competenze. In fondo a ogni scheda c'è il gancio (UIF), con il dato che la riguarda.</p>
+
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <symbol id="ico-desktop" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/></symbol>
+        <symbol id="ico-laptop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M2 19h20"/></symbol>
+        <symbol id="ico-smartphone" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="18" rx="1.8"/><path d="M11 18h2"/></symbol>
+        <symbol id="ico-tablet" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.8"/><path d="M11 18h2"/></symbol>
+      </svg>
+
+      <!-- Persona 1: Giulia -->
+      <div class="persona giulia">
+        <div class="griglia">
+          <div class="col1">
+            <h3 class="nome">Questa è <span>Giulia</span></h3>
+            <p class="ruolo">Giulia Esposito · mamma in attesa del secondo figlio, previdente</p>
+            <div class="volto">
+              <img src="img/personaggi/giulia_esposito.jpeg" alt="Ritratto di Giulia, donna di 33 anni in attesa, capelli castano scuro, maglia corallo" loading="lazy">
+              <blockquote class="nuvola">«Voglio sapere se qui i miei figli avranno le stesse possibilità che avrebbero altrove.»</blockquote>
+            </div>
+            <dl class="pillole">
+              <dt>Età</dt><dd>33 anni</dd>
+              <dt>Lavoro</dt><dd>Impiegata amministrativa</dd>
+              <dt>Luogo</dt><dd>Caserta (Campania)</dd>
+              <dt>Studi</dt><dd>Laurea triennale</dd>
+            </dl>
+            <div class="bio">
+              <h4>Biografia</h4>
+              <p>Ha un bambino di 3 anni e aspetta il secondo con il compagno Luca, tecnico informatico; reddito familiare medio. Per lavoro valutano un trasferimento al Centro-Nord e Giulia si chiede se «ne valga la pena» anche per i bambini.</p>
+              <p>Vuole «fare le cose per bene»: prima di decidere si informa molto online e chiede consiglio al gruppo di mamme.</p>
+            </div>
+          </div>
+
+          <div class="col2">
+            <h4>Carattere</h4>
+            <p class="tag-lista"><span class="tag">Responsabile</span><span class="tag">Un po' ansiosa</span><span class="tag">Si fida dei medici, poco delle istituzioni</span></p>
+            <h4>Obiettivi e bisogni</h4>
+            <ul>
+              <li>Un posto al nido vicino a casa per il secondo figlio</li>
+              <li>Un pediatra disponibile, senza lunghe attese</li>
+              <li>Spazi verdi sicuri</li>
+              <li>Capire il territorio prima di decidere se trasferirsi</li>
+            </ul>
+            <h4>Frustrazioni</h4>
+            <ul>
+              <li>Liste d'attesa per il nido, già vissute con il primo figlio</li>
+              <li>Pochi parchi</li>
+              <li>Informazioni frammentate e piene di tecnicismi</li>
+            </ul>
+            <h4>Esperienza ideale</h4>
+            <ul>
+              <li>Poche informazioni chiare, lette sullo smartphone in pochi minuti</li>
+              <li>Una voce di cui fidarsi: un medico, non un ente</li>
+              <li>Il confronto tra la sua regione e le altre</li>
+            </ul>
+            <h4>Come si informa</h4>
+            <ul>
+              <li>Gruppi di mamme su Facebook e WhatsApp</li>
+              <li>Profili Instagram di pediatri e genitori; testate online</li>
+              <li>Il pediatra del primo figlio; il ginecologo e l'ostetrica</li>
+            </ul>
+            <h4>Come arriva alla pagina</h4>
+            <p>Un link condiviso nel gruppo di mamme o consigliato dal pediatra del primo figlio. Dopo il quiz, è lei a condividerlo.</p>
+          </div>
+
+          <div class="col3">
+            <h4>Dispositivi per informarsi</h4>
+            <ul class="dispositivi">
+              <li class="si"><svg><use href="#ico-smartphone"/></svg><span>Smartphone</span></li>
+              <li class="no"><svg><use href="#ico-tablet"/></svg><span>Tablet</span></li>
+              <li class="no"><svg><use href="#ico-laptop"/></svg><span>Laptop</span></li>
+              <li class="no"><svg><use href="#ico-desktop"/></svg><span>Desktop</span></li>
+            </ul>
+            <h4>Stato d'animo verso il tema</h4>
+            <div class="cursore" style="--v:25%"><span>Preoccupata</span><div class="pista" role="img" aria-label="Più preoccupata che serena: 25 su 100"><i></i></div><span>Serena</span></div>
+            <div class="cursore" style="--v:25%"><span>Disorientata</span><div class="pista" role="img" aria-label="Più disorientata che informata: 25 su 100"><i></i></div><span>Informata</span></div>
+            <div class="cursore" style="--v:30%"><span>Sfiduciata</span><div class="pista" role="img" aria-label="Verso le istituzioni più sfiduciata che fiduciosa: 30 su 100"><i></i></div><span>Fiduciosa</span></div>
+            <div class="cursore" style="--v:10%"><span>Coinvolta</span><div class="pista" role="img" aria-label="Molto coinvolta: 10 su 100, dove 100 è distaccata"><i></i></div><span>Distaccata</span></div>
+            <h4>Cultura digitale e conoscenza del tema</h4>
+            <p class="scala"><span>Bassa</span><span>Alta</span></p>
+            <div class="barra" style="--v:75%"><span>Internet</span><div class="pista" role="img" aria-label="75 su 100"><i></i></div></div>
+            <div class="barra" style="--v:85%"><span>Smartphone</span><div class="pista" role="img" aria-label="85 su 100"><i></i></div></div>
+            <div class="barra" style="--v:80%"><span>Social</span><div class="pista" role="img" aria-label="80 su 100"><i></i></div></div>
+            <div class="barra" style="--v:20%"><span>Dati e statistiche</span><div class="pista" role="img" aria-label="20 su 100"><i></i></div></div>
+            <div class="barra" style="--v:50%"><span>Servizi del suo comune</span><div class="pista" role="img" aria-label="50 su 100"><i></i></div></div>
+            <h4>Uso di internet</h4>
+            <p class="scala"><span>Mai</span><span>Spesso</span></p>
+            <div class="barra" style="--v:50%"><span>Email</span><div class="pista" role="img" aria-label="50 su 100"><i></i></div></div>
+            <div class="barra" style="--v:60%"><span>Notizie online</span><div class="pista" role="img" aria-label="60 su 100"><i></i></div></div>
+            <div class="barra" style="--v:85%"><span>Social</span><div class="pista" role="img" aria-label="85 su 100"><i></i></div></div>
+            <div class="barra" style="--v:90%"><span>Messaggistica</span><div class="pista" role="img" aria-label="90 su 100"><i></i></div></div>
+            <div class="barra" style="--v:40%"><span>Servizi PA online</span><div class="pista" role="img" aria-label="40 su 100"><i></i></div></div>
+            <div class="barra" style="--v:60%"><span>Video</span><div class="pista" role="img" aria-label="60 su 100"><i></i></div></div>
+          </div>
+
+          <div class="gancio">
+            <div><h4>Gancio (UIF): bisogno</h4><p>Organizzare la vita dei bambini: nido, salute, spazi.</p></div>
+            <div><h4>Gancio (UIF): interesse</h4><p>Capire se il territorio in cui cresceranno i suoi figli offre le stesse opportunità di altri.</p></div>
+            <div><h4>Il dato che la riguarda</h4><p>La Campania è <strong>ultima</strong> nell'ITAMI, con <strong>15,4</strong> posti nido ogni 100 bambini. Per i pediatri, invece, è vicina alla media: trasferirsi al Nord non migliora tutto.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Persona 2: Marco -->
+      <div class="persona marco">
+        <div class="griglia">
+          <div class="col1">
+            <h3 class="nome">Questo è <span>Marco</span></h3>
+            <p class="ruolo">Marco Rinaldi · il consigliere regionale, pragmatico</p>
+            <div class="volto">
+              <img src="img/personaggi/marco_rinaldi.jpeg" alt="Ritratto di Marco, uomo di 51 anni con barba grigia corta e occhiali, giacca blu e cravatta" loading="lazy">
+              <blockquote class="nuvola">«Mi servono pochi dati, confrontabili, per decidere dove investire. Non un rapporto di cento pagine.»</blockquote>
+            </div>
+            <dl class="pillole">
+              <dt>Età</dt><dd>51 anni</dd>
+              <dt>Lavoro</dt><dd>Consigliere regionale</dd>
+              <dt>Luogo</dt><dd>Torino (Piemonte)</dd>
+              <dt>Studi</dt><dd>Laurea</dd>
+            </dl>
+            <div class="bio">
+              <h4>Biografia</h4>
+              <p>Ex insegnante, padre di due adolescenti. Siede nella commissione consiliare che si occupa di sanità e politiche sociali e contribuisce al piano regionale per l'infanzia e alla programmazione dei servizi 0-6 e della pediatria sul territorio.</p>
+              <p>Ha poco tempo: legge sintesi e titoli e approfondisce solo ciò che riguarda il Piemonte.</p>
+            </div>
+          </div>
+
+          <div class="col2">
+            <h4>Carattere</h4>
+            <p class="tag-lista"><span class="tag">Pragmatico</span><span class="tag">Attento al consenso e alla reputazione della regione</span><span class="tag">Ama i confronti</span></p>
+            <h4>Obiettivi e bisogni</h4>
+            <ul>
+              <li>Evidenze sintetiche per scegliere le priorità</li>
+              <li>Argomenti per giustificare gli investimenti</li>
+              <li>Dati da portare in commissione</li>
+            </ul>
+            <h4>Frustrazioni</h4>
+            <ul>
+              <li>Rapporti lunghi e tecnici</li>
+              <li>Dati non confrontabili tra regioni</li>
+              <li>Poco tempo per approfondire</li>
+            </ul>
+            <h4>Esperienza ideale</h4>
+            <ul>
+              <li>Il messaggio chiave in apertura</li>
+              <li>La scheda della sua regione da scaricare e stampare</li>
+              <li>Fonti e metodo in vista</li>
+            </ul>
+            <h4>Come si informa</h4>
+            <ul>
+              <li>Staff e uffici della commissione</li>
+              <li>Rapporti Istat e newsletter di settore</li>
+              <li>Stampa locale e LinkedIn</li>
+              <li>Associazioni e professionisti del territorio</li>
+            </ul>
+            <h4>Come arriva alla pagina</h4>
+            <p>Un articolo della stampa locale o una newsletter di settore riprende il dossier; oppure glielo inoltrano lo staff o un'associazione di pediatri e famiglie.</p>
+          </div>
+
+          <div class="col3">
+            <h4>Dispositivi per informarsi</h4>
+            <ul class="dispositivi">
+              <li class="si"><svg><use href="#ico-desktop"/></svg><span>Desktop</span></li>
+              <li class="si"><svg><use href="#ico-laptop"/></svg><span>Laptop</span></li>
+              <li class="si"><svg><use href="#ico-smartphone"/></svg><span>Smartphone (solo titoli)</span></li>
+              <li class="no"><svg><use href="#ico-tablet"/></svg><span>Tablet</span></li>
+            </ul>
+            <h4>Stato d'animo verso il tema</h4>
+            <div class="cursore" style="--v:20%"><span>Interessato</span><div class="pista" role="img" aria-label="Interessato: 20 su 100, dove 100 è indifferente"><i></i></div><span>Indifferente</span></div>
+            <div class="cursore" style="--v:45%"><span>Sulla difensiva</span><div class="pista" role="img" aria-label="Tra sulla difensiva e aperto: 45 su 100"><i></i></div><span>Aperto</span></div>
+            <div class="cursore" style="--v:30%"><span>Sotto pressione</span><div class="pista" role="img" aria-label="Più sotto pressione che tranquillo: 30 su 100"><i></i></div><span>Tranquillo</span></div>
+            <div class="cursore" style="--v:55%"><span>Scettico sui dati</span><div class="pista" role="img" aria-label="Tra scettico e fiducioso verso i dati: 55 su 100"><i></i></div><span>Fiducioso</span></div>
+            <h4>Cultura digitale e conoscenza del tema</h4>
+            <p class="scala"><span>Bassa</span><span>Alta</span></p>
+            <div class="barra" style="--v:65%"><span>Internet</span><div class="pista" role="img" aria-label="65 su 100"><i></i></div></div>
+            <div class="barra" style="--v:60%"><span>Smartphone</span><div class="pista" role="img" aria-label="60 su 100"><i></i></div></div>
+            <div class="barra" style="--v:50%"><span>Social</span><div class="pista" role="img" aria-label="50 su 100"><i></i></div></div>
+            <div class="barra" style="--v:75%"><span>Politiche per l'infanzia</span><div class="pista" role="img" aria-label="75 su 100"><i></i></div></div>
+            <div class="barra" style="--v:45%"><span>Statistica e indicatori</span><div class="pista" role="img" aria-label="45 su 100"><i></i></div></div>
+            <h4>Uso di internet</h4>
+            <p class="scala"><span>Mai</span><span>Spesso</span></p>
+            <div class="barra" style="--v:95%"><span>Email</span><div class="pista" role="img" aria-label="95 su 100"><i></i></div></div>
+            <div class="barra" style="--v:85%"><span>Notizie online</span><div class="pista" role="img" aria-label="85 su 100"><i></i></div></div>
+            <div class="barra" style="--v:50%"><span>Social</span><div class="pista" role="img" aria-label="50 su 100"><i></i></div></div>
+            <div class="barra" style="--v:70%"><span>Messaggistica</span><div class="pista" role="img" aria-label="70 su 100"><i></i></div></div>
+            <div class="barra" style="--v:80%"><span>Servizi PA online</span><div class="pista" role="img" aria-label="80 su 100"><i></i></div></div>
+            <div class="barra" style="--v:30%"><span>Video</span><div class="pista" role="img" aria-label="30 su 100"><i></i></div></div>
+          </div>
+
+          <div class="gancio">
+            <div><h4>Gancio (UIF): bisogno</h4><p>Programmare e rendicontare le politiche per l'infanzia.</p></div>
+            <div><h4>Gancio (UIF): interesse</h4><p>La posizione del Piemonte rispetto alle altre regioni.</p></div>
+            <div><h4>Il dato che lo riguarda</h4><p>Il Piemonte ha <strong>1.302</strong> bambini per pediatra, il valore peggiore d'Italia, ed è <strong>16º su 20</strong> nell'ITAMI: l'ultima regione del Nord.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="rif">Giulia e Marco sono personaggi di fantasia; i ritratti sono generati con l'intelligenza artificiale. I valori di cursori e barre sono indicativi, stimati dall'autore. Struttura adattata dal Modello Personas di Designers Italia (licenza CC BY-SA 4.0). Limite: le schede non nascono da interviste né dal confronto con un esperto di dominio, come suggerito a lezione; sono un'ipotesi da verificare.</p>
+
+      <h3>Matrice utenti × contenuti e servizi</h3>
+      <div class="tab-wrap"><table>
+        <thead><tr><th>Utenti ↓ / Contenuti e servizi →</th><th class="c">Mappa e classifica</th><th class="c">Storia della pediatra</th><th class="c">Zoom nido, pediatra, verde</th><th class="c">Heat map degli squilibri</th><th class="c">Scheda regionale da scaricare</th><th class="c">Tabella completa e metodo</th><th class="c">Quiz prima e dopo</th></tr></thead>
+        <tbody>
+          <tr><td>Genitori (Giulia)</td><td class="c">*</td><td class="c">*</td><td class="c">*</td><td class="c">~</td><td class="c">–</td><td class="c">–</td><td class="c">*</td></tr>
+          <tr><td>Decisori (Marco)</td><td class="c">*</td><td class="c">~</td><td class="c">*</td><td class="c">*</td><td class="c">*</td><td class="c">*</td><td class="c">–</td></tr>
+        </tbody>
+      </table></div>
+      <p class="rif">* = contenuto centrale; ~ = in forma ridotta; – = assente.</p>
+      <p>I due target condividono solo una parte dei contenuti (mappa, classifica e zoom); per il resto le esigenze divergono. Da qui nasce la scelta di due prodotti distinti (§7).</p>
+    </section>
+
+    <!-- 6 -->
+    <section id="tono">
+      <h2>6. Tone of voice <span class="domanda">– Come voglio parlarne?</span></h2>
+      <p>La voce narrante è la pediatra in entrambi i prodotti, con due registri diversi.</p>
+      <div class="tab-wrap"><table>
+        <thead><tr><th></th><th>Storia per i genitori</th><th>Dossier per i decisori</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Registro</strong></td><td>Prima persona e "tu" ("Nel mio ambulatorio vedo…")</td><td>"Lei" e forma impersonale; la pediatra firma il dossier</td></tr>
+          <tr><td><strong>Tono</strong></td><td>Caldo e rassicurante, mai allarmistico</td><td>Istituzionale e sintetico: messaggio chiave in apertura, poi i dati</td></tr>
+          <tr><td><strong>Lessico</strong></td><td>"Indice MPI" diventa "punteggio di accoglienza"; z-score e metodo non compaiono</td><td>Termini tecnici spiegati in breve; metodo, fonti e limiti in evidenza</td></tr>
+          <tr><td><strong>Metafora</strong></td><td colspan="2">Il linguaggio medico tiene insieme i due prodotti: la visita, la diagnosi, la prescrizione ("investire in equilibrio", "una cura sola non basta")</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Colore, tipografia e accessibilità</h3>
+      <ul>
+        <li><strong>Coerenza esterna:</strong> uno stile sobrio e "sanitario", con fondo chiaro, molto bianco e colori morbidi, coerente con la figura della pediatra. Il logo dell'Università compare in testa e in fondo a ogni pagina.</li>
+        <li><strong>Coerenza interna:</strong> un solo foglio di stile per tutte le pagine, stessa palette, tipografia e lessico chiave.</li>
+        <li><strong>Palette dei dati.</strong> Ogni colore ha un compito preciso:
+          <ul>
+            <li>tre toni di un'unica rampa blu per le fasce ordinate (sotto, in linea, sopra la media);</li>
+            <li>una scala divergente rosso–grigio–blu centrata su 100 per le distanze dalla media;</li>
+            <li>un blu pieno per evidenziare le regioni di cui parla il testo, e un azzurro tenue per le altre.</li>
+          </ul></li>
+      </ul>
+      <div class="campioni" aria-label="Campioni della palette">
+        <span><i style="background:#86b6ef"></i>sotto la media</span>
+        <span><i style="background:#2a78d6"></i>in linea</span>
+        <span><i style="background:#104281"></i>sopra la media</span>
+        <span><i style="background:linear-gradient(90deg,#b8322f,#eaa79f,#f0efec,#9ec5f4,#1c5cab);width:90px"></i>scala divergente (peggio · media · meglio)</span>
+      </div>
+      <ul>
+        <li><strong>Accessibilità:</strong>
+          <ul>
+            <li>la palette è stata verificata con un programma di controllo per le tre forme principali di daltonismo e per il contrasto;</li>
+            <li>il colore non è mai l'unico codice: etichette dirette, valori scritti e legende accompagnano ogni grafico;</li>
+            <li>font di sistema senza grazie, corpo 18 px nella storia;</li>
+            <li>controlli grandi almeno 44 px per lo smartphone;</li>
+            <li>nessuna animazione se il lettore ha chiesto al sistema di ridurre il movimento.</li>
+          </ul></li>
+      </ul>
+    </section>
+
+    <!-- 7 -->
+    <section id="media">
+      <h2>7. Media</h2>
+      <p><strong>Il documento B è un progetto in due prodotti collegati</strong>, entrambi pagine web HTML. Hanno un'identità comune (titolo, voce della pediatra, palette, tipografia, logo, dati) e ciascuno rimanda all'altro.</p>
+      <div class="tab-wrap"><table>
+        <thead><tr><th></th><th><a href="genitori.html">1. La storia per i genitori</a></th><th><a href="decisori.html">2. Il dossier per i decisori</a></th></tr></thead>
+        <tbody>
+          <tr><td><strong>Target</strong></td><td>Giulia</td><td>Marco</td></tr>
+          <tr><td><strong>Formato</strong></td><td>Pagina scorrevole (<em>scrollytelling</em>), verticale, pensata prima per lo smartphone</td><td>Pagina breve e densa, pensata per il desktop, con la scheda regionale stampabile</td></tr>
+          <tr><td><strong>Struttura</strong></td><td>Imbuto: quiz iniziale, quadro, squilibri, zoom su nido, pediatra e verde, quiz finale e call to action</td><td>Sintesi in tre numeri, mappa e classifica, heat map completa, priorità per regione, tre dati per la programmazione, tabella, metodo e limiti</td></tr>
+          <tr><td><strong>Grafici</strong></td><td>Pochi e semplificati; cambiano mentre si legge, accompagnati dalle frasi della pediatra</td><td>Completi, con valori, note e fonti; interattivi (scelta della regione, ordinamento)</td></tr>
+          <tr><td><strong>Durata di lettura</strong></td><td>4-5 minuti</td><td>2 minuti per la sintesi; approfondimento a scelta</td></tr>
+          <tr><td><strong>Codifica</strong></td><td>Digitale, interattiva</td><td>Digitale e interattiva, con stampa in PDF della scheda e download dei dati in CSV</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Perché due prodotti:</strong></p>
+      <ul>
+        <li>il corso lo indica esplicitamente: se ci sono più pubblici si possono preparare più contenuti, adattando il medium a ciascun target <span class="rif">[17/07]</span>;</li>
+        <li>la stessa informazione va progettata in modo diverso per utenti diversi <span class="rif">[10/07]</span>;</li>
+        <li>le personas divergono per dispositivo, tempo, registro e interesse: una pagina unica avrebbe costretto Marco a scorrere una storia emotiva che, secondo la sua scheda, non leggerebbe;</li>
+        <li>il web è il punto d'arrivo della comunicazione e permette di misurare i KPI (quiz, scorrimento e tempo per i genitori; download per i decisori);</li>
+        <li>efficienza: i grafici sono costruiti una sola volta e cambiano solo nella codifica.</li>
+      </ul>
+      <p><strong>Tecnologia.</strong> Pagine HTML scritte a mano con la libreria D3.js per i grafici e Scrollama per lo scorrimento, caricate da CDN; i dati sono incorporati nella pagina, che si apre con un doppio clic senza server. Si è preferito non usare Flourish per avere pieno controllo sul passaggio tra i grafici durante lo scorrimento, sulla scheda stampabile e sui punti di misura dei KPI.</p>
+      <p><strong>Canali.</strong> La storia per i genitori si diffonderebbe attraverso i canali di Giulia: link condivisi nei gruppi di mamme, il consiglio del pediatra, profili di pediatri e genitori, passaparola favorito dal pulsante di condivisione. Il dossier arriverebbe a Marco tramite la stampa locale e le newsletter di settore che lo riprendono, l'inoltro da parte di associazioni e staff, e l'invio diretto a commissioni e uffici regionali. Le versioni per i social non sono previste in questa fase e restano un possibile sviluppo.</p>
+    </section>
+
+    <!-- 8 -->
+    <section id="cta">
+      <h2>8. Call to action</h2>
+      <p>La call to action è coerente con l'obiettivo di consapevolezza: un'azione leggera per i genitori e una più concreta per i decisori, <strong>una per prodotto</strong>, ciascuna collegata a un KPI.</p>
+      <div class="tab-wrap"><table>
+        <thead><tr><th>Prodotto</th><th>Call to action</th><th>Come si misura</th></tr></thead>
+        <tbody>
+          <tr><td>Storia per i genitori</td><td><strong>"Fai il quiz: quanto conosci la tua regione?"</strong>. La storia si apre e si chiude con la stessa domanda; il quiz finale mostra il risultato confrontato con le risposte iniziali. Invito secondario: <em>condividi la storia con chi aspetta un bambino</em></td><td>KR1.2 (quota di risposte corrette prima e dopo); condivisioni</td></tr>
+          <tr><td>Dossier per i decisori</td><td><strong>"Scarica la scheda della tua regione e portala in commissione"</strong>, chiusa dallo slogan <em>"La prescrizione: investire in equilibrio"</em></td><td>KR3.1 (download delle schede e dei dati, contatti)</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- 9 -->
+    <section id="storia">
+      <h2>9. La storia</h2>
+      <div class="tab-wrap"><table>
+        <thead><tr><th>Elemento</th><th>Nella storia per i genitori</th></tr></thead>
+        <tbody>
+          <tr><td>Introduzione</td><td>La pediatra si presenta: in vent'anni ha visitato bambini al Sud e al Nord</td></tr>
+          <tr><td>Evento scatenante</td><td>Due bambine nate lo stesso giorno, Sofia a Trento e Chiara a Napoli: stesse esigenze, opportunità diverse</td></tr>
+          <tr><td>Antagonista</td><td>Il divario e lo squilibrio delle risorse: nidi che mancano, pediatri sovraccarichi, pochi parchi</td></tr>
+          <tr><td>Eroe</td><td>La pediatra che porta i dati, e la comunità di genitori e decisori che li usa</td></tr>
+          <tr><td>Soluzione e call to action</td><td>Risorse <strong>equilibrate</strong> ("una cura sola non basta"), il quiz finale e il rimando al dossier per gli amministratori</td></tr>
+        </tbody>
+      </table></div>
+      <p>L'equilibrio tra emozione e razionalità si costruisce alternando le due bambine e le frasi della pediatra (emozione) con grafici che portano sempre titolo, fonte e unità di misura (razionalità). Il quiz iniziale chiede al lettore di scegliere la propria regione: la storia la evidenzia poi nella mappa e negli zoom, così ogni lettore trova il proprio territorio dentro il racconto.</p>
+      <div class="coppia smartphone">
+        <figure class="cattura"><img src="img/relazione/g_hero.png" alt="Apertura della storia per i genitori su smartphone: titolo e sottotitolo" loading="lazy"><figcaption>Apertura della storia per i genitori (smartphone).</figcaption></figure>
+        <figure class="cattura"><img src="img/relazione/g_quiz.png" alt="Quiz finale della storia per i genitori con l'invito a condividere" loading="lazy"><figcaption>Chiusura: quiz finale, condivisione e rimando al dossier.</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section id="visualizzazioni">
+      <h2>10. Scelte di visualizzazione</h2>
+      <p>Ogni grafico risponde a una domanda e ha un <strong>titolo che è un messaggio</strong>, non una descrizione. Sottotitolo, legenda e fonte dichiarano oggetto, territorio, anno e unità di misura, così ogni grafico è autonomo anche se estratto dalla pagina. Colonne: <strong>G</strong> = storia per i genitori, <strong>D</strong> = dossier per i decisori.</p>
+      <div class="tab-wrap"><table>
+        <thead><tr><th>Domanda</th><th>Grafico</th><th>Perché</th><th class="c">G</th><th class="c">D</th></tr></thead>
+        <tbody>
+          <tr><td>Dove è più accogliente nascere?</td><td><strong>Mappa coropletica</strong> a 3 fasce (sotto 99, 99-101, sopra 101)</td><td>Divario geografico immediato; le fasce evitano di leggere come significative differenze di 1-2 punti</td><td class="c">✔</td><td class="c">✔</td></tr>
+          <tr><td>Chi è sopra e chi è sotto la media?</td><td><strong>Barre divergenti ordinate</strong> a partire da 100, con etichette dirette</td><td>Confronto preciso tra regioni; niente torte né 3D</td><td class="c">✔</td><td class="c">✔</td></tr>
+          <tr><td>Dove sono gli squilibri?</td><td><strong>Heat map</strong> regioni × aree o × 12 indicatori, scala divergente centrata su 100</td><td>Rende visibile la logica non compensativa</td><td class="c">✔ 4 aree</td><td class="c">✔ 12 indicatori</td></tr>
+          <tr><td>Quanti posti al nido?</td><td><strong>Dot plot</strong> con le linee degli obiettivi UE: 33% (Barcellona 2002) e 45% al 2030</td><td>13 regioni superano il 33%, solo l'Umbria supera il 45%, le 7 regioni sotto il 33% sono tutte del Mezzogiorno</td><td class="c">✔</td><td class="c">✔</td></tr>
+          <tr><td>Quanti bambini per pediatra?</td><td><strong>Barre ordinate</strong> con la media delle regioni</td><td>Rompe lo stereotipo Nord-Sud. Non c'è la linea del massimale di assistiti: l'indicatore conta i residenti 0-14, mentre la scelta del pediatra è obbligatoria solo fino a 6 anni, quindi il confronto sarebbe fuorviante</td><td class="c">✔</td><td class="c">✔</td></tr>
+          <tr><td>Quanto verde per giocare?</td><td><strong>Barre ordinate</strong>; nella storia, confronto in scala tra un posto auto e il verde per abitante in Puglia</td><td>Lega ambiente e salute; il confronto con un oggetto quotidiano rende concreto un valore astratto</td><td class="c">✔</td><td class="c">✔</td></tr>
+          <tr><td>Qual è la priorità di ogni regione?</td><td><strong>Scheda regionale</strong>: barre divergenti dei 12 indicatori rispetto alla media, con le due priorità contornate</td><td>Trasforma l'indice in priorità di intervento</td><td class="c">–</td><td class="c">✔</td></tr>
+          <tr><td>Tutti i valori</td><td><strong>Tabella ordinabile</strong> con download CSV</td><td>Trasparenza e riuso</td><td class="c">–</td><td class="c">✔</td></tr>
+          <tr><td>Cosa cambia con la correzione?</td><td><strong>Slope chart</strong> della classifica originale e corretta</td><td>Trasparenza sul metodo</td><td class="c">–</td><td class="c">✔</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Rumore eliminato:</strong> griglie leggere, nessuno sfondo o bordo pesante, nessun valore ripetuto su tutte le barre: le etichette compaiono solo sulle regioni di cui parla il testo, le altre restano tenui. Ogni grafico ha al massimo uno o due punti di enfasi. I valori di tutte le regioni restano leggibili passando il dito o il mouse.</p>
+
+      <h3>I grafici nei prodotti</h3>
+      <div class="tripla">
+        <figure class="cattura"><img src="img/relazione/g_mappa.png" alt="Mappa delle regioni in tre fasce di blu" loading="lazy"><figcaption>G – Mappa a 3 fasce.</figcaption></figure>
+        <figure class="cattura"><img src="img/relazione/g_squilibri.png" alt="Heat map delle regioni per quattro aree con la Valle d'Aosta evidenziata" loading="lazy"><figcaption>G – Heat map per aree: la Valle d'Aosta è prima ma debole nello spazio urbano.</figcaption></figure>
+        <figure class="cattura"><img src="img/relazione/g_nido.png" alt="Dot plot dei posti al nido con le linee degli obiettivi europei" loading="lazy"><figcaption>G – Zoom sul nido con gli obiettivi UE.</figcaption></figure>
+      </div>
+      <figure class="cattura"><img src="img/relazione/d_heatmap.png" alt="Heat map completa delle 20 regioni per 12 indicatori" loading="lazy"><figcaption>D – Heat map completa: 20 regioni × 12 indicatori, raggruppati nelle 4 aree.</figcaption></figure>
+      <figure class="cattura"><img src="img/relazione/d_scheda.png" alt="Scheda regionale del Piemonte con punto di forza, priorità e profilo dei 12 indicatori" loading="lazy"><figcaption>D – Scheda regionale (qui il Piemonte, la regione di Marco), con punto di forza, due priorità e pulsante per scaricarla.</figcaption></figure>
+      <figure class="cattura"><img src="img/relazione/d_tre.png" alt="Tre grafici affiancati su nidi, pediatri e verde urbano" loading="lazy"><figcaption>D – Tre dati per la programmazione: la regione scelta nella scheda resta evidenziata.</figcaption></figure>
+      <figure class="cattura"><img src="img/relazione/d_slope.png" alt="Slope chart della posizione in classifica prima e dopo la correzione di SICU_1" loading="lazy"><figcaption>D – Effetto della correzione di SICU_1 sulla classifica.</figcaption></figure>
+    </section>
+
+    <!-- 11 -->
+    <section id="verifica">
+      <h2>11. Verifica finale</h2>
+      <h3>Autonomia e qualità dei grafici</h3>
+      <ul>
+        <li><span class="spunta">✓</span> Titolo-messaggio, oggetto, territorio, anno, unità di misura e fonte in ogni grafico.</li>
+        <li><span class="spunta">✓</span> Barre con origine a zero per le grandezze assolute (nidi, pediatri, verde). Per i punteggi standardizzati la linea di riferimento è 100, la media, dichiarata in ogni grafico.</li>
+        <li><span class="spunta">✓</span> Niente torte, 3D, doppi assi o scale di colore arcobaleno.</li>
+        <li><span class="spunta">✓</span> Etichette direttamente sul grafico; legende sempre presenti quando il colore codifica qualcosa.</li>
+        <li><span class="spunta">✓</span> Palette verificata per il daltonismo; colore mai unico codice.</li>
+        <li><span class="spunta">✓</span> Pagine provate su desktop e smartphone, senza errori.</li>
+      </ul>
+      <h3>Deontologia e onestà</h3>
+      <ul>
+        <li>La pediatra è un personaggio di fantasia, e lo si dichiara in fondo a ogni pagina: i dati sono reali.</li>
+        <li>I valori dei KPI sono simulati e dichiarati come tali (§3).</li>
+        <li>L'indice è relativo: non si dice che una regione "non basta", ma che è sopra o sotto la media. Le differenze piccole non vengono enfatizzate (fasce, avviso nel dossier).</li>
+        <li>Si evita di confermare uno stereotipo senza dati: il caso del pediatra mostra che il Nord non è sempre avvantaggiato, e ogni regione, anche la prima, ha una priorità.</li>
+        <li>La correzione di un errore del lavoro originale (SICU_1) è dichiarata e ne è mostrato l'effetto.</li>
+        <li>Il tono verso i genitori è rassicurante: lo scopo è informare, non spaventare né spingere a trasferirsi.</li>
+      </ul>
+    </section>
+
+    <!-- 12 -->
+    <section id="bibliografia">
+      <h2>12. Fonti e bibliografia</h2>
+      <ul>
+        <li>Fonti dei dati: vedi §4.1.</li>
+        <li>Materiali del corso <em>Data Journalism and Storytelling</em> (Master in Data Science, Università di Roma "Tor Vergata"), a.a. 2025-2026: slide e lezioni sulla comunicazione e sulla visualizzazione dei dati. I riferimenti tra parentesi quadre indicano la data della lezione.</li>
+        <li>Istat, <em>Il benessere equo e sostenibile in Italia</em> (Rapporto BES) e <em>BES dei territori</em>, edizione 2025.</li>
+        <li>Mazziotta M., Pareto A. (2016), "On a Generalized Non-compensatory Composite Index for Measuring Socio-economic Phenomena", <em>Social Indicators Research</em>, 127.</li>
+        <li>Designers Italia / AgID, kit per la ricerca con gli utenti: modello di scheda personas.</li>
+        <li>Garrett J. J., <em>The Elements of User Experience</em>, New Riders.</li>
+        <li>Financial Times, <em>Visual Vocabulary</em>.</li>
+        <li>Strumenti: Python (libreria openpyxl) per il ricalcolo; D3.js e Scrollama per le pagine web.</li>
+      </ul>
+    </section>
+
+  </article>
+</div>
+
+<footer>
+  <p>La Dott.ssa Elena Ferri è un personaggio di fantasia: i dati sono reali.</p>
+  <p>Progetto di Luca Abrusci · Master in Data Science, Università degli Studi di Roma "Tor Vergata" · Corso di Data Journalism and Storytelling, a.a. 2025-2026.</p>
+  <img src="img/logo_tor_vergata.png" alt="Università degli Studi di Roma Tor Vergata">
+</footer>
+
+</body>
+</html>

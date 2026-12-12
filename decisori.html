@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stessa età, diverse opportunità – Dati e priorità per le politiche per l'infanzia</title>
+  <meta name="description" content="Dossier per amministratori: punteggio di accoglienza delle regioni italiane per i bambini di 0-14 anni, squilibri e priorità per regione.">
+  <link rel="stylesheet" href="css/stile.css">
+</head>
+<body>
+
+<header class="topbar">
+  <img src="img/logo_tor_vergata.png" alt="Università degli Studi di Roma Tor Vergata">
+  <a class="link-dossier" href="genitori.html">← La storia per i genitori</a>
+</header>
+
+<main class="dossier">
+
+  <!-- 0. Intestazione -->
+  <section style="padding-top:2vh">
+    <div class="kicker" style="color:var(--ink-2);font-size:.85rem;letter-spacing:.06em;text-transform:uppercase">Dossier · Regioni italiane, anno 2023</div>
+    <h1>Stessa età, diverse opportunità</h1>
+    <p class="sottotitolo">Dati e priorità per le politiche per l'infanzia</p>
+    <p class="firma">A cura della Dott.ssa Elena Ferri, pediatra · Indice Territoriale a Misura d'Infanzia (ITAMI), 12 indicatori di fonte ufficiale</p>
+  </section>
+
+  <!-- 1. In sintesi -->
+  <section>
+    <h2>In sintesi</h2>
+    <div class="riquadri">
+      <div class="riquadro"><div class="numero" id="r-divario"></div><p id="t-divario"></p></div>
+      <div class="riquadro"><div class="numero" id="r-nidi"></div><p id="t-nidi"></p></div>
+      <div class="riquadro"><div class="numero" id="r-debole"></div><p id="t-debole"></p></div>
+    </div>
+  </section>
+
+  <!-- 2. Il quadro -->
+  <section>
+    <h2>Il quadro</h2>
+    <p class="intro">Il punteggio di accoglienza misura le <strong>risorse</strong> che ogni regione offre ai bambini di 0-14 anni (servizi, ambiente, sicurezza, cultura), non gli esiti individuali. 100 è la media delle regioni.</p>
+    <div class="griglia-2">
+      <div class="box" id="d-mappa"></div>
+      <div class="box" id="d-classifica"></div>
+    </div>
+  </section>
+
+  <!-- 3. Squilibri -->
+  <section>
+    <h2>Dove sono gli squilibri</h2>
+    <p class="intro">Il punteggio penalizza gli squilibri: a parità di media, una regione con risorse omogenee si colloca meglio di una con eccellenze e carenze. Le celle rosse indicano dove una regione è sotto la media.</p>
+    <div class="box alto" id="d-heatmap"></div>
+  </section>
+
+  <!-- 4. Priorità per regione -->
+  <section id="priorita">
+    <h2>Le priorità della Sua regione</h2>
+    <p class="intro">Per ogni regione: il punto di forza e le due priorità, cioè gli indicatori più lontani dalla media delle regioni.</p>
+    <div class="selettore">
+      <label for="scelta-regione"><strong>Regione:</strong></label>
+      <select id="scelta-regione"></select>
+      <button class="btn" id="scarica-scheda" type="button">Scarica la scheda (PDF)</button>
+    </div>
+    <div class="sintesi-regione" id="sintesi-regione"></div>
+    <div class="box" id="d-scheda"></div>
+    <p class="prescrizione">La prescrizione: investire in equilibrio.</p>
+    <p class="intro no-print">Scarichi la scheda di <span class="nome-regione"></span> e la porti in commissione: una cura sola non basta.</p>
+  </section>
+
+  <!-- 5. Tre dati per la programmazione -->
+  <section>
+    <h2>Tre dati per la programmazione</h2>
+    <p class="intro">Gli stessi tre indicatori raccontati alle famiglie nella storia per i genitori: nido, pediatra, verde.</p>
+    <div class="griglia-3">
+      <div class="box basso" id="d-nido"></div>
+      <div class="box basso" id="d-pediatra"></div>
+      <div class="box basso" id="d-verde"></div>
+    </div>
+  </section>
+
+  <!-- 6. Tabella -->
+  <section>
+    <h2>Tutti i dati</h2>
+    <p class="intro">Valori originali dei 12 indicatori. Clicchi sull'intestazione di una colonna per ordinare.</p>
+    <p><button class="btn secondario" id="scarica-csv" type="button">Scarica i dati (CSV)</button></p>
+    <div class="tabella-wrap"><table class="dati" id="tabella"></table></div>
+  </section>
+
+  <!-- 7. Metodo e limiti -->
+  <section class="metodo">
+    <h2>Metodo e limiti</h2>
+    <ul>
+      <li><strong>12 indicatori in 4 domini</strong> (sicurezza e salute, spazio urbano, servizi, tempo libero), anno 2023, da Istat (BES, BES dei territori 2025, Noi Italia, incidenti stradali, nidi, non profit, mobilità urbana) e Ministero della Salute (Annuario SSN 2023).</li>
+      <li><strong>Standardizzazione</strong>: z-score con media 100 e deviazione standard 10, con polarità allineata (valori alti = situazione migliore).</li>
+      <li><strong>Aggregazione</strong>: indice di Mazziotta-Pareto (MPI), non compensativo: la media dei 12 valori viene ridotta in proporzione alla loro variabilità, così le regioni squilibrate sono penalizzate.</li>
+      <li><strong>Qualità della scuola</strong>: sub-indice di partecipazione alla scuola dell'infanzia e competenze INVALSI (Min-Max 70-130 + MPI). Per il Trentino-Alto Adige i dati INVALSI sono la media delle due Province autonome.</li>
+      <li><strong>Correzione</strong>: morti e feriti tra i bambini pedoni sono rapportati ai residenti di 0-14 anni (Istat, 1° gennaio 2023), invece del valore assoluto usato nella prima versione dell'indice. La correzione cambia le posizioni intermedie, non la testa e la coda della classifica (grafico sotto).</li>
+      <li><strong>Limiti</strong>: indice relativo (dice come sta una regione rispetto alle altre, non se le risorse sono sufficienti); differenze di 1-2 punti non vanno lette come significative; verde, trasporto pubblico, piste ciclabili e qualità dell'aria si riferiscono ai comuni capoluogo; un solo anno di dati; nelle regioni piccole gli incidenti sono pochi e il tasso è instabile.</li>
+    </ul>
+    <div class="box basso" id="d-slope">
+      <figure class="figura" style="margin:0">
+        <p class="titolo">La correzione sposta Lombardia e Liguria, non la testa e la coda</p>
+        <p class="sottotitolo">Posizione in classifica con SICU_1 in valore assoluto (originale) e in tasso per 100.000 residenti 0-14 (corretta)</p>
+        <div class="area"></div>
+        <p class="fonte">Fonte: elaborazione dell'autore su dati Istat e Ministero della Salute, anno 2023.</p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 8. Fonti e contatti -->
+  <section class="metodo">
+    <h2>Fonti e contatti</h2>
+    <ul>
+      <li>Istat, <a href="https://www.istat.it/notizia/bes-dei-territori-edizione-2025/">BES dei territori, edizione 2025</a>; Istat, <a href="https://www.istat.it/comunicato-stampa/incidenti-stradali-in-italia-2023/">Incidenti stradali 2023</a>; Istat, Offerta di nidi e servizi integrativi 2023; Istat, Report Non Profit 2023; Istat, Noi Italia; Istat, popolazione residente al 1° gennaio 2023.</li>
+      <li>Ministero della Salute, <a href="https://www.salute.gov.it/new/it/pubblicazione/annuario-statistico-del-servizio-sanitario-nazionale-anno-2023/">Annuario statistico del SSN, anno 2023</a>.</li>
+      <li>Confini regionali: openpolis/geojson-italy (CC-BY 4.0).</li>
+    </ul>
+    <p>Per le famiglie: <a href="genitori.html">la storia "Stessa età, diverse opportunità"</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <p>La Dott.ssa Elena Ferri è un personaggio di fantasia: i dati sono reali.</p>
+  <p>Progetto di Luca Abrusci · Master in Data Science, Università degli Studi di Roma "Tor Vergata" · Corso di Data Journalism and Storytelling, a.a. 2025-2026 · <a href="index.html">Relazione sul progetto</a>.</p>
+  <img src="img/logo_tor_vergata.png" alt="Università degli Studi di Roma Tor Vergata">
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="data/dati.js"></script>
+<script src="js/grafici.js"></script>
+<script src="js/decisori.js"></script>
+</body>
+</html>
