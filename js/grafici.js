@@ -121,7 +121,7 @@
   }
 
   /* ================================================================
-     Classifica: barre divergenti dal valore 100 (media delle regioni)
+     Classifica: barre divergenti dal valore 100 (regione nella media in tutti gli indicatori)
      ================================================================ */
   class Classifica {
     constructor(el, o) {
@@ -146,7 +146,7 @@
       svg.append("line").attr("x1", x(100)).attr("x2", x(100)).attr("y1", m.t - 10).attr("y2", h - m.b)
         .attr("stroke", "var(--ink-2)").attr("stroke-width", 1.5);
       svg.append("text").attr("x", x(100)).attr("y", m.t - 12).attr("text-anchor", "middle").style("font-size", "11px")
-        .text("media = 100");
+        .text("100");
       const riga = svg.append("g").selectAll("g").data(dati).join("g").attr("transform", d => `translate(0,${y(d.key)})`);
       riga.append("rect")
         .attr("x", d => Math.min(x(100), x(d.itami))).attr("width", d => Math.abs(x(d.itami) - x(100)))

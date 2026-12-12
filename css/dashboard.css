@@ -1,0 +1,196 @@
+/* Dashboard per lo staff (dashboard.html): applicazione a schermo intero.
+   Riusa variabili e componenti del dossier (decisori.css: blu di Marco, ambra per la selezione, tasti,
+   pulsanti, menu) e i colori dei dati comuni (stile.css). Su desktop tutto sta in una schermata;
+   sotto i 1000 px il menu diventa una barra e i riquadri si impilano. */
+html, body.cruscotto { height: 100%; }
+body.cruscotto { background: #eef2f7; font-size: 15px; overflow: hidden; }
+.cruscotto .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.app { --menu: 64px; height: calc(100vh - 26px); display: grid; grid-template-columns: var(--menu) minmax(0, 1fr); grid-template-rows: 60px minmax(0, 1fr);
+  grid-template-areas: "menu barra" "menu contenuto"; transition: grid-template-columns .25s var(--e); }
+.app.menu-aperto { --menu: 236px; }
+
+/* ---------- menu laterale ---------- */
+.menu { grid-area: menu; background: var(--navy-950); color: var(--crema); display: flex; flex-direction: column; gap: .4rem; padding: 10px 10px 14px; overflow: hidden; z-index: 30; }
+.menu svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.menu-apri { display: flex; align-items: center; justify-content: center; width: 44px; height: 40px; background: transparent; border: 0; color: var(--crema); cursor: pointer; border-radius: 8px; margin-bottom: .4rem; }
+.menu-apri:hover { background: rgba(255, 255, 255, .08); }
+.menu-voci { list-style: none; margin: 0; padding: 0; display: grid; gap: .2rem; }
+.menu-voci a { display: flex; align-items: center; gap: .85rem; padding: .62rem .6rem; border-radius: 8px; color: var(--crema-2) !important; text-decoration: none;
+  font-size: .88rem; font-weight: 600; white-space: nowrap; border-left: 3px solid transparent; }
+.menu-voci a span { opacity: 0; transition: opacity .2s; }
+.app.menu-aperto .menu-voci a span { opacity: 1; }
+.menu-voci a:hover { background: rgba(255, 255, 255, .08); color: #fff !important; }
+.menu-voci a.attiva { background: rgba(224, 165, 38, .14); color: #fff !important; border-left-color: var(--ambra); }
+.menu-fuori { margin-top: auto; padding-top: .8rem; border-top: 1px solid rgba(255, 255, 255, .15); }
+.menu-fuori a { font-size: .8rem; font-weight: 500; }
+
+/* ---------- barra in alto ---------- */
+.barra { grid-area: barra; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 18px; background: var(--navy-900); color: var(--crema); }
+.barra-titolo { display: flex; align-items: center; gap: .9rem; min-width: 0; }
+.barra-titolo img { height: 30px; background: #fff; border-radius: 5px; padding: 2px 5px; }
+.barra-occhiello { margin: 0; font-size: .66rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--ambra); }
+.cruscotto h1 { margin: 0; font: 700 1.25rem/1.15 var(--f-titoli); color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.barra-comandi { display: flex; align-items: center; gap: .7rem; }
+.comando { display: grid; gap: .2rem; }
+.comando > span { font-size: .62rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--marco); }
+.barra .comando { grid-auto-flow: column; align-items: center; gap: .55rem; }
+.barra .comando > span { color: var(--crema-2); }
+.cruscotto select { font: 600 .92rem/1.2 var(--font); color: var(--navy-900); background: #fff; border: 1px solid var(--axis); border-radius: 8px; padding: .4rem .6rem; min-height: 36px; min-width: 11rem; }
+.btn-barra { background: transparent; color: var(--crema); border: 1px solid rgba(255, 255, 255, .4); border-radius: 8px; padding: .45rem .8rem; font: 600 .82rem/1 var(--font); cursor: pointer; }
+.btn-barra:hover { background: rgba(255, 255, 255, .1); }
+.barra .esito-copia { color: var(--ambra); font-size: .78rem; max-width: 16rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- area dei contenuti ---------- */
+.contenuto { grid-area: contenuto; min-height: 0; overflow: auto; padding: 12px; }
+.pagina { height: 100%; }
+.pagina[hidden] { display: none; }
+.tile { background: var(--carta); border: 1px solid #dde3eb; border-radius: 12px; padding: .7rem .85rem .6rem; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.tile > header { flex: none; margin-bottom: .35rem; }
+.tile h2 { margin: 0; font: 700 .98rem/1.25 var(--f-titoli) !important; color: var(--navy-900) !important; }
+.tile header p { margin: .1rem 0 0; font-size: .74rem; line-height: 1.35; color: var(--ink-2); }
+.tile-grafico { flex: 1 1 auto; min-height: 0; position: relative; }
+.tile-grafico svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.tile-grafico svg text { font-size: 11px; }
+.tile-scorri { flex: 1 1 auto; min-height: 0; overflow: auto; }
+.tile > footer.leg { max-width: none; margin: .3rem 0 0; padding: 0; border: 0; }
+.leg { flex: none; display: flex; flex-wrap: wrap; gap: .2rem .8rem; font-size: .72rem; color: var(--ink-2); margin-top: .3rem; align-items: center; }
+.leg span { display: inline-flex; align-items: center; gap: .3rem; }
+.leg i { display: inline-block; width: .8rem; height: .8rem; border-radius: 2px; }
+.leg i.grad { width: 6rem; height: .55rem; }
+.leg i.sel { background: #fff; border: 2.5px solid var(--ambra); }
+
+/* schede KPI */
+.kpi-fila { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.kpi { background: var(--carta); border: 1px solid #dde3eb; border-radius: 12px; padding: .55rem .8rem .6rem; display: grid; gap: .1rem; align-content: start; border-top: 3px solid var(--marco); min-width: 0; }
+.kpi .k-et { font-size: .64rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--marco); }
+.kpi .k-val { font: 700 1.75rem/1.05 var(--f-titoli); color: var(--navy-900); font-variant-numeric: tabular-nums; }
+.kpi .k-val.testo { font-size: 1.02rem; line-height: 1.2; }
+.kpi .k-val small { font: 600 .8rem/1 var(--font); color: var(--ink-2); }
+.kpi .k-sub { font-size: .74rem; color: var(--ink-2); line-height: 1.3; }
+.kpi .su { color: #1c5cab; font-weight: 700; } .kpi .giu { color: #b8322f; font-weight: 700; }
+.kpi.f-sopra { border-top-color: #104281; } .kpi.f-linea { border-top-color: #2a78d6; } .kpi.f-sotto { border-top-color: #86b6ef; }
+
+/* ---------- HOME ---------- */
+.griglia-home { height: 100%; min-height: 700px; display: grid; gap: 10px; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr) minmax(0, .95fr);
+  grid-template-areas: "k k k k k k k k k k k k" "m m m m i i i i i i i i" "m m m m i i i i i i i i" "d d d d p p p p t t t t"; }
+.griglia-home .kpi-fila { grid-area: k; }
+.t-mappa { grid-area: m; } .t-indicatori { grid-area: i; } .t-domini { grid-area: d; } .t-posizione { grid-area: p; } .t-tre { grid-area: t; }
+.tre { flex: 1 1 auto; overflow: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; min-height: 0; }
+.tre-card { border: 1px solid #e3e8ee; border-radius: 10px; padding: .45rem .6rem; display: grid; gap: .15rem; align-content: start; min-width: 0; }
+.tre-card .t-nome { font-size: .66rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--marco); }
+.tre-card .t-val { font: 700 1.3rem/1.05 var(--f-titoli); color: var(--navy-900); }
+.tre-card .t-unita { font-size: .68rem; color: var(--ink-2); line-height: 1.2; }
+.tre-card .t-cfr { font-size: .68rem; color: var(--ink-2); line-height: 1.3; }
+.tre-card svg { width: 100%; height: 26px; display: block; margin-top: .2rem; overflow: visible; }
+
+/* ---------- CONFRONTO ---------- */
+.griglia-cfr { height: 100%; min-height: 660px; display: grid; gap: 10px; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto minmax(0, 1fr) minmax(0, .8fr);
+  grid-template-areas: "s s s s s s s s s s s s" "k k k k k k k k k k k k" "i i i i i i i v v v v v" "d d d d d d d v v v v v"; }
+.cfr-scelta { grid-area: s; flex-direction: row; align-items: center; flex-wrap: wrap; gap: .6rem 1rem; padding: .55rem .9rem; }
+.cfr-reg { display: flex; align-items: center; gap: .5rem; font-size: 1.05rem; }
+.cfr-reg b { font-family: var(--f-titoli); font-size: 1.15rem; color: var(--navy-900); }
+.cfr-reg small { font-size: .72rem; color: var(--muted); }
+.pallino { width: .85rem; height: .85rem; border-radius: 50%; display: inline-block; }
+.pallino.a { background: var(--cfr-a); } .pallino.b { background: var(--cfr-b); }
+.cfr-vs { font-weight: 800; color: var(--muted); }
+.cfr-sintesi { margin: 0 0 0 auto; font-size: .84rem; color: var(--navy-900); max-width: 40rem; }
+.kpi-cfr { grid-area: k; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.kpi-cfr .k-coppia { display: flex; gap: 1.2rem; align-items: baseline; flex-wrap: wrap; }
+.kpi-cfr .k-coppia span { display: inline-flex; align-items: baseline; gap: .35rem; }
+.t-cfr-ind { grid-area: i; } .t-cfr-dom { grid-area: d; } .t-cfr-tab { grid-area: v; }
+.cfr-valori td, .cfr-valori th { font-size: .78rem; padding: .3rem .45rem; }
+.cfr-valori .meglio { font-weight: 800; color: var(--navy-900); }
+.cfr-valori .dom td { background: var(--marco-tenue); font-weight: 800; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--marco); }
+
+/* ---------- ESPLORA ---------- */
+.griglia-esp { height: 100%; min-height: 640px; display: grid; gap: 10px; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "c c c m m m m l l l l l" "c c c b b b b b b b b b"; }
+.esp-comandi { grid-area: c; gap: .8rem; overflow: auto; }
+.esp-comandi .comando select { width: 100%; }
+.esp-comandi .interruttore { display: flex; flex-wrap: wrap; gap: .3rem; }
+.cruscotto .tasto { padding: .45rem .65rem; border-radius: 999px; border: 1px solid var(--axis); cursor: pointer; font-size: .74rem; }
+.esp-scheda { font-size: .8rem; color: var(--ink-2); display: grid; gap: .5rem; border-top: 1px solid #e3e8ee; padding-top: .6rem; }
+.esp-scheda h3 { font: 700 1rem/1.25 var(--f-titoli); letter-spacing: 0; text-transform: none; color: var(--navy-900); margin: 0; }
+.esp-scheda dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .25rem .6rem; }
+.esp-scheda dt { font-weight: 800; color: var(--marco); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; padding-top: .1rem; }
+.esp-scheda dd { margin: 0; }
+.esp-scheda .avviso { background: #fbf1db; border-radius: 8px; padding: .4rem .55rem; color: #6b4a00; }
+.t-esp-mappa { grid-area: m; } .t-esp-class { grid-area: l; } .t-esp-bande { grid-area: b; }
+
+/* ---------- DOWNLOAD ---------- */
+.griglia-dl { height: 100%; min-height: 560px; display: grid; gap: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr); }
+.dl-scheda, .dl-nota { gap: .5rem; padding: .9rem 1rem; }
+.dl-scheda p, .dl-nota p { margin: 0; font-size: .84rem; color: var(--ink-2); flex: 1 1 auto; }
+.dl-scheda .btn { align-self: flex-start; padding: .55rem .9rem; font-size: .84rem; }
+.dl-nota { background: var(--marco-chiaro); border-color: var(--marco-chiaro); }
+.t-dl-tab { grid-column: 1 / -1; }
+.dl-testa { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+.dl-tabella th small { display: block; font-weight: 500; color: var(--muted); font-size: .66rem; }
+.dl-tabella td, .dl-tabella th { font-size: .78rem; padding: .3rem .5rem; }
+.dl-tabella th:first-child, .dl-tabella td:first-child { text-align: left; position: sticky; left: 0; background: #fff; }
+.dl-tabella tr.selezionata td { background: #fbf1db; font-weight: 700; }
+
+/* ---------- INFO ---------- */
+.griglia-info { height: 100%; min-height: 600px; display: grid; gap: 10px; grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr); grid-template-rows: minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-areas: "t i" "t l"; }
+.info-testo { grid-area: t; overflow: auto; font-size: .86rem; } .info-indicatori { grid-area: i; } .info-limiti { grid-area: l; overflow: auto; font-size: .84rem; }
+.info-testo h2, .info-indicatori h2, .info-limiti h2 { margin: .4rem 0 .4rem !important; }
+.info-testo p, .info-testo li, .info-limiti li { color: var(--ink); line-height: 1.5; }
+.info-testo ul, .info-limiti ul, .passi { padding-left: 1.2rem; margin: 0 0 .6rem; }
+.passi li { margin-bottom: .45rem; }
+.passi .formula { display: block; margin: .3rem 0 0; font-family: var(--f-titoli); font-size: 1rem; color: var(--navy-900); }
+.info-tab td, .info-tab th { font-size: .74rem; padding: .3rem .45rem; text-align: left !important; white-space: normal !important; vertical-align: top; }
+.info-tab td:first-child { color: var(--marco); font-weight: 700; font-size: .68rem; }
+.info-tab .verso { font-weight: 800; text-align: center !important; }
+.info-link { margin: .4rem 0 0; font-size: .82rem; }
+
+/* ---------- grafici ---------- */
+.reg-mappa { stroke: #fff; stroke-width: .8; cursor: pointer; transition: opacity .25s; }
+.reg-mappa:hover { stroke: var(--navy-900); stroke-width: 1.4; }
+.ind-nome { fill: var(--ink-2); }
+.ind-nome.forte { fill: var(--navy-900); font-weight: 700; }
+.ind-dom { font-size: 10px !important; font-weight: 800; letter-spacing: .1em; fill: var(--marco) !important; text-transform: uppercase; }
+.val { font-weight: 700; fill: var(--navy-900) !important; font-variant-numeric: tabular-nums; }
+.asse-cento { stroke: var(--navy-900); stroke-width: 1; }
+.rif { stroke: var(--ink-2); stroke-dasharray: 3 3; stroke-width: 1; }
+.sel-et { font-weight: 800; fill: #8a5d00 !important; }
+.banda-riga { cursor: pointer; }
+.banda-riga:hover .banda-bg { fill: var(--marco-tenue); }
+.banda-riga.attiva .banda-bg { fill: var(--marco-chiaro); }
+.tooltip { z-index: 80; }
+
+/* ---------- piede ---------- */
+.piede-app { height: 26px; margin: 0; padding: 0 14px; display: flex; align-items: center; font-size: .68rem; color: var(--muted); background: #e4e9f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- schermi stretti: menu in alto, riquadri impilati ---------- */
+@media (max-width: 1000px), (max-height: 620px) {
+  body.cruscotto { overflow: auto; height: auto; }
+  .app, .app.menu-aperto { height: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; grid-template-areas: "barra" "menu" "contenuto"; }
+  .menu { flex-direction: row; padding: 6px 8px; overflow-x: auto; position: sticky; top: 0; }
+  .menu-apri, .menu-fuori { display: none; }
+  .menu-voci { display: flex; gap: .2rem; }
+  .menu-voci a span { opacity: 1; }
+  .menu-voci a { padding: .45rem .55rem; font-size: .8rem; border-left: 0; border-bottom: 3px solid transparent; }
+  .menu-voci a.attiva { border-bottom-color: var(--ambra); }
+  .barra { flex-wrap: wrap; padding: .6rem 12px; }
+  .barra-comandi { flex-wrap: wrap; }
+  .contenuto { overflow: visible; padding: 10px; }
+  .pagina { height: auto; }
+  .griglia-home, .griglia-cfr, .griglia-esp, .griglia-dl, .griglia-info { height: auto; min-height: 0; display: flex; flex-direction: column; }
+  .kpi-fila { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .t-mappa .tile-grafico, .t-esp-mappa .tile-grafico { height: 420px; flex: none; }
+  .t-indicatori .tile-grafico, .t-cfr-ind .tile-grafico, .t-esp-bande .tile-grafico { height: 520px; flex: none; }
+  .t-esp-class .tile-grafico { height: 520px; flex: none; }
+  .t-domini .tile-grafico, .t-cfr-dom .tile-grafico { height: 220px; flex: none; }
+  .t-posizione .tile-grafico { height: 170px; flex: none; }
+  .tre { grid-template-columns: 1fr; }
+  .tile-scorri { max-height: 480px; }
+  .cfr-sintesi { margin-left: 0; flex-basis: 100%; max-width: 100%; }
+  .griglia-home > *, .griglia-cfr > *, .griglia-esp > *, .griglia-dl > *, .griglia-info > * { min-width: 0; max-width: 100%; }
+  .cfr-reg select { min-width: 0; max-width: 11rem; }
+  .barra-occhiello { display: none; }
+  .cruscotto h1 { font-size: 1.05rem; white-space: normal; }
+  .barra-titolo img { height: 24px; }
+  .piede-app { white-space: normal; height: auto; padding: .6rem 12px; }
+}

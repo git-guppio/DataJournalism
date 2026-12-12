@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stessa età, diverse opportunità – Dashboard ITAMI</title>
+  <meta name="description" content="Dashboard per lo staff tecnico: l'indice ITAMI e i suoi 12 indicatori per le 20 regioni, con confronto tra regioni, esplorazione per indicatore, download dei dati e metodo.">
+  <meta name="theme-color" content="#14263c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap">
+  <link rel="stylesheet" href="css/stile.css">
+  <link rel="stylesheet" href="css/decisori.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="decisori cruscotto">
+<a class="salta" href="#contenuto">Salta al contenuto</a>
+
+<div class="app" id="app">
+
+  <!-- ============ MENU LATERALE ============ -->
+  <nav class="menu" id="menu" aria-label="Pagine della dashboard">
+    <button class="menu-apri" id="menu-apri" type="button" aria-expanded="false" aria-controls="menu" title="Apra o chiuda il menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr">Menu</span>
+    </button>
+    <ul class="menu-voci">
+      <li><a href="#home" data-pagina="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z"/></svg><span>Home</span></a></li>
+      <li><a href="#confronto" data-pagina="confronto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M17 4v16M3 8h8M13 16h8"/></svg><span>Confronto tra regioni</span></a></li>
+      <li><a href="#esplora" data-pagina="esplora"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></svg><span>Esplora un indicatore</span></a></li>
+      <li><a href="#download" data-pagina="download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download</span></a></li>
+      <li><a href="#info" data-pagina="info"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Info e metodo</span></a></li>
+    </ul>
+    <ul class="menu-voci menu-fuori">
+      <li><a href="decisori.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></svg><span>Il dossier</span></a></li>
+      <li><a href="genitori.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg><span>La storia per i genitori</span></a></li>
+      <li><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span>La relazione</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- ============ TESTATA ============ -->
+  <header class="barra">
+    <div class="barra-titolo">
+      <img src="img/logo_tor_vergata.png" alt="Università degli Studi di Roma Tor Vergata">
+      <div>
+        <p class="barra-occhiello">Indice Territoriale a Misura d'Infanzia · 2023</p>
+        <h1 id="titolo-pagina">Dashboard ITAMI</h1>
+      </div>
+    </div>
+    <div class="barra-comandi">
+      <label class="comando"><span>Regione</span><select id="f-regione"></select></label>
+      <button class="btn-barra" type="button" id="copia-vista" title="Copia il link a questa vista">Copi il link</button>
+      <span class="esito-copia" id="esito-copia" aria-live="polite"></span>
+    </div>
+  </header>
+
+  <main class="contenuto" id="contenuto">
+
+    <!-- ===================== HOME ===================== -->
+    <section class="pagina" id="p-home" data-titolo="Panoramica della regione" aria-label="Panoramica della regione">
+      <div class="griglia-home">
+        <div class="kpi-fila" id="h-kpi"></div>
+        <article class="tile t-mappa">
+          <header><h2>La regione sulla mappa</h2><p>Punteggio ITAMI in tre fasce. Selezioni una regione.</p></header>
+          <div class="tile-grafico" id="h-mappa"></div>
+          <footer id="h-mappa-leg" class="leg"></footer>
+        </article>
+        <article class="tile t-indicatori">
+          <header><h2 id="h-ind-tit">I 12 indicatori rispetto alla media delle regioni</h2><p>Distanza dalla media (100) in punteggi standardizzati: a destra meglio, a sinistra peggio. ★ punto di forza · ▲ priorità.</p></header>
+          <div class="tile-grafico" id="h-indicatori"></div>
+        </article>
+        <article class="tile t-domini">
+          <header><h2>Le 4 aree</h2><p>Media dei punteggi dei 3 indicatori di ogni area (100 = media delle regioni).</p></header>
+          <div class="tile-grafico" id="h-domini"></div>
+        </article>
+        <article class="tile t-posizione">
+          <header><h2 id="h-pos-tit">La posizione tra le 20 regioni</h2><p>Punteggio ITAMI di ogni regione; in ambra quella scelta.</p></header>
+          <div class="tile-grafico" id="h-posizione"></div>
+        </article>
+        <article class="tile t-tre">
+          <header><h2>Tre dati per la programmazione</h2><p>In unità originali, con la media delle regioni.</p></header>
+          <div class="tre" id="h-tre"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== CONFRONTO ===================== -->
+    <section class="pagina" id="p-confronto" data-titolo="Confronto tra due regioni" aria-label="Confronto tra due regioni" hidden>
+      <div class="griglia-cfr">
+        <div class="cfr-scelta tile">
+          <div class="cfr-reg a"><span class="pallino a"></span><b id="c-nome-a"></b><small>regione scelta in alto</small></div>
+          <span class="cfr-vs">vs</span>
+          <label class="cfr-reg b"><span class="pallino b"></span><select id="f-regione-b" aria-label="Regione di confronto"></select></label>
+          <p class="cfr-sintesi" id="c-sintesi" aria-live="polite"></p>
+        </div>
+        <div class="kpi-fila kpi-cfr" id="c-kpi"></div>
+        <article class="tile t-cfr-ind">
+          <header><h2 id="c-ind-tit">I 12 indicatori a confronto</h2><p>Distanza dalla media delle regioni (100) in punteggi standardizzati; a destra meglio.</p></header>
+          <div class="tile-grafico" id="c-indicatori"></div>
+        </article>
+        <article class="tile t-cfr-dom">
+          <header><h2>Le 4 aree a confronto</h2><p>Media dei punteggi dei 3 indicatori di ogni area.</p></header>
+          <div class="tile-grafico" id="c-domini"></div>
+        </article>
+        <article class="tile t-cfr-tab">
+          <header><h2>I valori</h2><p>Unità originali; in grassetto il valore migliore.</p></header>
+          <div class="tile-scorri"><table class="dati cfr-valori" id="c-valori"></table></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== ESPLORA ===================== -->
+    <section class="pagina" id="p-esplora" data-titolo="Esplora un indicatore" aria-label="Esplora un indicatore" hidden>
+      <div class="griglia-esp">
+        <div class="esp-comandi tile">
+          <label class="comando"><span>Indicatore</span><select id="f-ind"></select></label>
+          <div class="comando"><span id="et-unita">Unità</span>
+            <div class="interruttore" role="group" aria-labelledby="et-unita" id="f-unita">
+              <button class="tasto" type="button" data-unita="valori" aria-pressed="true">Valori originali</button>
+              <button class="tasto" type="button" data-unita="punteggi" aria-pressed="false">Punteggi (100 = media)</button>
+            </div>
+          </div>
+          <div class="esp-scheda" id="e-scheda"></div>
+        </div>
+        <article class="tile t-esp-mappa">
+          <header><h2 id="e-mappa-tit"></h2><p id="e-mappa-sot"></p></header>
+          <div class="tile-grafico" id="e-mappa"></div>
+          <footer id="e-mappa-leg" class="leg"></footer>
+        </article>
+        <article class="tile t-esp-class">
+          <header><h2 id="e-class-tit"></h2><p id="e-class-sot"></p></header>
+          <div class="tile-grafico" id="e-classifica"></div>
+        </article>
+        <article class="tile t-esp-bande">
+          <header><h2 id="e-bande-tit"></h2><p>Per ogni indicatore: dalla regione peggiore alla migliore, con la media (|) e la regione scelta (●). Selezioni una banda per esplorare quell'indicatore.</p></header>
+          <div class="tile-grafico" id="e-bande"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== DOWNLOAD ===================== -->
+    <section class="pagina" id="p-download" data-titolo="Download dei dati" aria-label="Download dei dati" hidden>
+      <div class="griglia-dl">
+        <article class="tile dl-scheda">
+          <h2>Tutti i dati</h2>
+          <p>20 regioni: punteggio ITAMI, posizione e fascia, i 12 indicatori in valori originali e in punteggi standardizzati.</p>
+          <button class="btn" type="button" data-scarica="tutti">Scarichi itami_2023.csv</button>
+        </article>
+        <article class="tile dl-scheda">
+          <h2>La regione scelta</h2>
+          <p id="dl-reg-testo">Una riga per indicatore: valore, unità, punteggio, media delle regioni, posizione su 20 e fonte.</p>
+          <button class="btn" type="button" data-scarica="regione" id="dl-reg-btn">Scarichi la scheda in CSV</button>
+        </article>
+        <article class="tile dl-scheda">
+          <h2>Metadati degli indicatori</h2>
+          <p>Codice, nome, area, unità di misura, verso (se un valore alto è un bene o un male) e fonte di ciascun indicatore.</p>
+          <button class="btn" type="button" data-scarica="metadati">Scarichi i metadati</button>
+        </article>
+        <article class="tile dl-nota">
+          <h2>Come citare</h2>
+          <p>«Elaborazione di L. Abrusci (indice ITAMI) su dati Istat e Ministero della Salute, anno 2023». I file usano il punto e virgola come separatore e la virgola per i decimali, come Excel in italiano.</p>
+        </article>
+        <article class="tile t-dl-tab">
+          <header class="dl-testa">
+            <div><h2>Anteprima</h2><p id="dl-tab-sot"></p></div>
+            <div class="interruttore" role="group" aria-label="Unità della tabella" id="f-unita-tab">
+              <button class="tasto" type="button" data-unita="valori" aria-pressed="true">Valori originali</button>
+              <button class="tasto" type="button" data-unita="punteggi" aria-pressed="false">Punteggi</button>
+            </div>
+          </header>
+          <div class="tile-scorri"><table class="dati dl-tabella" id="dl-tabella"><caption class="sr">ITAMI e 12 indicatori per regione, anno 2023</caption></table></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== INFO ===================== -->
+    <section class="pagina" id="p-info" data-titolo="Info e metodo" aria-label="Info e metodo" hidden>
+      <div class="griglia-info">
+        <article class="tile info-testo">
+          <h2>Che cos'è l'ITAMI</h2>
+          <p>L'<strong>Indice Territoriale a Misura d'Infanzia</strong> misura quante <strong>risorse</strong> ogni regione mette a disposizione dei bambini di 0-14 anni: servizi, ambiente, sicurezza, occasioni di gioco e di cultura. Non misura gli esiti individuali, come la salute o i voti dei bambini.</p>
+          <p>Combina 12 indicatori di fonte ufficiale (Istat e Ministero della Salute), riferiti al 2023, divisi in 4 aree. È <strong>non compensativo</strong>: una risorsa abbondante non copre del tutto quella che manca.</p>
+          <h2>Come si calcola</h2>
+          <ol class="passi">
+            <li><b>Verso.</b> Per incidenti, inquinamento e bambini per pediatra un valore alto è un male: il segno viene girato, così un punteggio alto è sempre una buona notizia.</li>
+            <li><b>Standardizzazione.</b> Ogni indicatore diventa un punteggio con media 100 e scarto 10 tra le regioni:<span class="formula">z = 100 ± 10 · (x − M) / S</span></li>
+            <li><b>Sintesi.</b> I 12 punteggi di una regione si riassumono con l'indice di Mazziotta-Pareto, che toglie dalla media una quota tanto più grande quanto più i punteggi sono sbilanciati:<span class="formula">ITAMI = M<sub>z</sub> − S<sub>z</sub> · CV, con CV = S<sub>z</sub> / M<sub>z</sub></span></li>
+          </ol>
+          <h2>Come leggere i numeri</h2>
+          <ul>
+            <li><b>100</b> è la media delle regioni per ogni indicatore. Per l'ITAMI è il punteggio di una regione nella media in tutti i 12 indicatori; la media effettiva delle regioni è 99,2.</li>
+            <li><b>Fasce</b>: sotto 99, in linea tra 99 e 101, sopra 101. Differenze di 1-2 punti non sono significative.</li>
+            <li><b>Punto di forza e priorità</b>: l'indicatore con il punteggio più alto e i due con il punteggio più basso della regione.</li>
+            <li>L'indice è <b>relativo</b>: dice come sta una regione rispetto alle altre, non se le risorse bastano.</li>
+          </ul>
+        </article>
+        <article class="tile info-indicatori">
+          <h2>I 12 indicatori</h2>
+          <div class="tile-scorri"><table class="dati info-tab" id="i-indicatori"></table></div>
+        </article>
+        <article class="tile info-limiti">
+          <h2>Cautele</h2>
+          <ul>
+            <li>Verde urbano, piste ciclabili, trasporto pubblico e PM2.5 si riferiscono ai <b>comuni capoluogo</b>.</li>
+            <li>Nelle regioni piccole i bambini investiti sono pochi (0 in Molise, 3 in Valle d'Aosta): il tasso è instabile.</li>
+            <li>Il dato sugli incidenti è un <b>tasso</b> per 100.000 bambini; il lavoro originale usava il numero assoluto, che penalizzava le regioni grandi. La correzione sposta Lombardia (dalla 14ª alla 9ª) e Liguria (dalla 9ª alla 15ª), non la testa e la coda.</li>
+            <li>Un solo anno (2023): niente confronti nel tempo.</li>
+            <li>Togliendo un indicatore alla volta, una regione si sposta in media di 3,8 posizioni: meglio ragionare per fasce che per posizioni a metà classifica.</li>
+          </ul>
+          <p class="info-link">Metodo completo nella <a href="index.html#fonti">relazione</a> · messaggio e priorità nel <a href="decisori.html">dossier</a>.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+</div>
+
+<p class="piede-app">La Dott.ssa Elena Conti, che firma il progetto, è un personaggio di fantasia: i dati sono reali. Progetto di Luca Abrusci · Master in Data Science, Università degli Studi di Roma "Tor Vergata" · Data Journalism and Storytelling, a.a. 2025-2026.</p>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="data/dati.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
