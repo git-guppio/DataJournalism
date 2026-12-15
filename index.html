@@ -33,7 +33,7 @@
   <div class="porte">
     <a class="porta g" href="genitori.html" target="_blank" rel="noopener"><span class="chi">Per Anna · genitori</span><strong>La storia</strong><span class="desc">Racconto a capitoli per lo smartphone, con la voce della pediatra, il quiz e la tua regione.</span></a>
     <a class="porta d" href="decisori.html" target="_blank" rel="noopener"><span class="chi">Per Marco · decisori</span><strong>Il dossier</strong><span class="desc">Dati e priorità per regione: mappa, scheda da stampare, confronto, metodo.</span></a>
-    <a class="porta x" href="dashboard.html" target="_blank" rel="noopener"><span class="chi">Per Marco · approfondimento</span><strong>La dashboard</strong><span class="desc">Tutti i dati da esplorare, filtrare e scaricare, per chi lavora con Marco.</span></a>
+    <a class="porta x" href="dashboard.html" target="_blank" rel="noopener"><span class="chi">Per Salvo · staff di Marco</span><strong>La dashboard</strong><span class="desc">Tutti i dati da esplorare, filtrare e scaricare, per chi prepara i numeri per Marco.</span></a>
   </div>
 </header>
 
@@ -69,7 +69,7 @@
         <a href="#contesto"><span>2 · Chi sono?</span>La voce è quella di Elena Conti, una pediatra di fantasia. Angelo custode con un lato da Saggio.</a>
         <a href="#obiettivi"><span>3 · Perché?</span>Per far sapere a genitori e decisori quanto pesa il luogo di nascita. Tre obiettivi, sei risultati chiave, misurati ad aprile 2027.</a>
         <a href="#fonti"><span>4 · Con quali dati?</span>Istat e Ministero della Salute: 12 indicatori del 2023, con fonti, elaborazioni e limiti dichiarati.</a>
-        <a href="#pubblico"><span>5 · A chi?</span>A Anna, mamma in attesa del secondo figlio, e a Marco, consigliere regionale.</a>
+        <a href="#pubblico"><span>5 · A chi?</span>A Anna, mamma in attesa del secondo figlio, e a Marco, consigliere regionale, con Salvo, l'analista dati del suo staff.</a>
         <a href="#tono"><span>6 · Come ne parlo?</span>Con Anna in chat, col "tu"; con Marco col "Lei", in un dossier. Metafora comune: la visita medica.</a>
         <a href="#media"><span>7 · Con quali mezzi?</span>Tre pagine web collegate: una storia per lo smartphone, un dossier per il desktop, una dashboard per chi lavora sui numeri.</a>
         <a href="#cta"><span>8 · Che cosa chiedo?</span>A Anna di fare il quiz e condividere la scheda; a Marco di portare la scheda della sua regione in commissione.</a>
@@ -120,7 +120,7 @@
         <li>per le famiglie il pediatra è la figura di fiducia per eccellenza;</li>
         <li>conosce la salute dei bambini ma non è un'istituzione, quindi può essere autorevole senza essere burocratica;</li>
         <li>davanti ai decisori è credibile come testimone di ciò che succede sul territorio;</li>
-        <li>è un personaggio inventato, e ogni pagina lo dichiara; non compaiono nomi o loghi di enti reali come emittenti. Anche Sofia, Chiara, Anna e Marco sono di fantasia, con ritratti generati dall'intelligenza artificiale; i dati invece sono reali.</li>
+        <li>è un personaggio inventato, e ogni pagina lo dichiara; non compaiono nomi o loghi di enti reali come emittenti. Anche Sofia, Chiara, Anna, Marco e Salvo sono di fantasia, con ritratti generati dall'intelligenza artificiale; i dati invece sono reali.</li>
       </ul>
       <p>L'autore resta dietro le quinte come <strong>mediatore</strong>: traduce l'analisi statistica nella voce di Elena. Le situazioni in cui parla sono due, molto diverse tra loro: davanti ai genitori fa divulgazione, davanti agli amministratori offre elementi per decidere.</p>
 
@@ -136,7 +136,7 @@
           <tr><td><strong>Come si vede</strong></td><td>Elena scrive come in una chat, rassicura, chiude con un consiglio</td><td>Confronto tra media e indice su dati veri, tabella e dati scaricabili, limiti dichiarati</td></tr>
         </tbody>
       </table></div>
-      <p>Insieme bilanciano emozione e ragione. Elena è sempre la stessa persona: con Anna parla da medico di famiglia, con Marco da esperta chiamata a una audizione.</p>
+      <p>Insieme bilanciano emozione e ragione. Elena è sempre la stessa persona: con Anna parla da medico di famiglia, con Marco da esperta chiamata a un tavolo tecnico.</p>
     </section>
 
     <!-- 3 -->
@@ -220,8 +220,9 @@
           <tr><td><strong>Punto di vista</strong><br><span class="rif">dati presentati</span></td><td>I 12 punteggi di una regione diventano un numero solo con l'indice di Mazziotta-Pareto (MPI), che scala la media di una penalità tanto maggiore quanto più i punteggi sono sbilanciati. È il punto di vista del progetto: «una cura sola non basta».</td></tr>
         </tbody>
       </table></div>
-      <p class="formula">z = 100 ± 10 · (x − M) / S &nbsp;&nbsp;·&nbsp;&nbsp; ITAMI = M<sub>z</sub> − S<sub>z</sub> · CV, con CV = S<sub>z</sub> / M<sub>z</sub></p>
-      <p class="nota">M e S sono media e scarto dell'indicatore tra le 20 regioni; M<sub>z</sub> e S<sub>z</sub> media e scarto dei 12 punteggi di una regione. Gli scarti sono calcolati con n − 1 al denominatore.</p>
+      <p class="formula"><span class="passo">1. Punteggio di ogni indicatore</span>z = 100 ± 10 × (x − M) / S</p>
+      <p class="formula"><span class="passo">2. Indice della regione</span>ITAMI = M<sub>z</sub> − S<sub>z</sub> × CV, con CV = S<sub>z</sub> / M<sub>z</sub></p>
+      <p class="nota">x è il valore dell'indicatore nella regione; M e S sono media e scarto dell'indicatore tra le 20 regioni. Il segno è + quando "di più" è meglio, − quando è peggio. M<sub>z</sub> e S<sub>z</sub> sono media e scarto dei 12 punteggi di una regione; CV è il coefficiente di variazione, cioè la misura dello squilibrio. Gli scarti sono calcolati con n − 1 al denominatore.</p>
 
       <h3>4.3 Una scelta di metodo: gli incidenti in rapporto ai bambini</h3>
       <p>SIC_1 somma morti e feriti di 0-14 anni investiti come pedoni (1.709 nel 2023, Istat, Tavola 2.38) e li rapporta ai residenti della stessa età. Un numero assoluto punirebbe le regioni più popolose: la Lombardia ha il totale più alto d'Italia, 319, ma con 25,0 casi ogni 100.000 bambini è vicina alla media delle regioni (23,0). Il valore peggiore è quello della Liguria: 87 casi, ma 54,1 ogni 100.000. Il tasso rende quindi confrontabili regioni grandi e piccole, come già avviene per nidi, pediatri e biblioteche.</p>
@@ -274,7 +275,7 @@
     <section id="pubblico">
       <div class="num"><b>5</b><span>A chi?</span></div>
       <h2>Pubblico di riferimento: personas e UIF</h2>
-      <p>Scrivere per tutti vuol dire non arrivare a nessuno, per questo sono state identificate due tipologie di pubblico: chi cresce un figlio e chi decide dove vanno le risorse per l'infanzia. Ognuna ha la sua scheda personas, scritta dall'autore immaginando persone verosimili. Il modello è quello di Designers Italia (AgID), su tre colonne: chi è la persona; che cosa cerca e come si informa; dispositivi, stato d'animo e competenze. Chiude ogni scheda la leva comunicativa (UIF, <em>User Impact Factor</em>): il bisogno, l'interesse e il dato che tocca la persona da vicino.</p>
+      <p>Scrivere per tutti vuol dire non arrivare a nessuno, per questo sono state identificate due tipologie di pubblico: chi cresce un figlio e chi decide dove vanno le risorse per l'infanzia. Ognuna ha la sua scheda personas, scritta dall'autore immaginando persone verosimili: Anna per i genitori, Marco per i decisori. Accanto a Marco c'è una persona secondaria, Salvo, che nel suo staff lavora sui dati: non è un terzo pubblico, ma il lettore della dashboard. Il modello è quello di Designers Italia (AgID), su tre colonne: chi è la persona; che cosa cerca e come si informa; dispositivi, stato d'animo e competenze. Chiude ogni scheda la leva comunicativa (UIF, <em>User Impact Factor</em>): il bisogno, l'interesse e il dato che tocca la persona da vicino.</p>
       <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
         <symbol id="ico-desktop" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/></symbol>
         <symbol id="ico-laptop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M2 19h20"/></symbol>
@@ -427,7 +428,7 @@
               <li>Associazioni e professionisti del territorio</li>
             </ul>
             <h4>Come arriva alla pagina</h4>
-            <p>Un articolo della stampa locale o una newsletter di settore riprende il dossier; oppure glielo inoltrano lo staff o un'associazione di pediatri e famiglie. Quando gli serve un numero in più, per un confronto o un atto, lo chiede al suo staff, che lo trova nella dashboard.</p>
+            <p>Un articolo della stampa locale o una newsletter di settore riprende il dossier; oppure glielo inoltrano lo staff o un'associazione di pediatri e famiglie. Quando gli serve un numero in più, per un confronto o un atto, lo chiede a Salvo, l'analista del suo staff, che lo trova nella dashboard.</p>
           </div>
 
           <div class="col3">
@@ -467,7 +468,99 @@
           </div>
         </div>
       </div>
-      <p class="rif">Anna e Marco sono personaggi di fantasia, con ritratti generati dall'intelligenza artificiale. I valori di cursori e barre sono una stima dell'autore.</p>
+      <!-- Persona secondaria: Salvo -->
+      <div class="persona marco">
+        <div class="griglia">
+          <div class="col1">
+            <h3 class="nome">Questo è <span>Salvo</span></h3>
+            <p class="ruolo">Salvo Mannelli · l'analista dati nello staff di Marco (persona secondaria)</p>
+            <div class="volto">
+              <img src="img/personaggi/web/salvo_mannelli.jpg" alt="Ritratto di Salvo, uomo di 38 anni con capelli scuri corti, barba corta e occhiali sottili, giacca grigia e camicia azzurra" loading="lazy">
+              <blockquote class="nuvola">«Datemi un file pulito e il metodo: il confronto lo preparo io.»</blockquote>
+            </div>
+            <dl class="pillole">
+              <dt>Età</dt><dd>38 anni</dd>
+              <dt>Lavoro</dt><dd>Analista dati</dd>
+              <dt>Luogo</dt><dd>Torino (Piemonte)</dd>
+              <dt>Studi</dt><dd>Laurea in ingegneria</dd>
+            </dl>
+            <div class="bio">
+              <h4>Biografia</h4>
+              <p>Lavora nello staff di Marco, per cui cerca, controlla e confronta i dati che finiscono in note, interrogazioni e interventi in commissione.</p>
+              <p>Riceve richieste con poco preavviso e risponde dei numeri che consegna: prima di usarli vuole sapere da dove vengono.</p>
+            </div>
+          </div>
+
+          <div class="col2">
+            <h4>Carattere</h4>
+            <p class="tag-lista"><span class="tag">Preciso</span><span class="tag">Curioso</span><span class="tag">Verifica prima di citare</span></p>
+            <h4>Obiettivi e bisogni</h4>
+            <ul>
+              <li>Trovare in fretta il valore che Marco gli chiede</li>
+              <li>Confrontare il Piemonte con un'altra regione</li>
+              <li>Riutilizzare i dati nei propri fogli di calcolo</li>
+            </ul>
+            <h4>Frustrazioni</h4>
+            <ul>
+              <li>Dati sparsi tra fonti diverse</li>
+              <li>Tabelle in PDF o in formati non riutilizzabili</li>
+              <li>Indici pubblicati senza spiegare il metodo</li>
+            </ul>
+            <h4>Esperienza ideale</h4>
+            <ul>
+              <li>Tutti gli indicatori in una sola schermata</li>
+              <li>Filtri per regione e per indicatore</li>
+              <li>File CSV con fonti, unità di misura e metadati</li>
+            </ul>
+            <h4>Come si informa</h4>
+            <ul>
+              <li>Banche dati e rapporti Istat</li>
+              <li>Annuari e portali open data dei ministeri</li>
+              <li>Uffici di statistica e colleghi di altri enti</li>
+            </ul>
+            <h4>Come arriva alla pagina</h4>
+            <p>Dal collegamento nel dossier, che Marco gli inoltra con una domanda precisa. Poi ci torna da solo, ogni volta che gli serve un numero.</p>
+          </div>
+
+          <div class="col3">
+            <h4>Dispositivi per lavorare</h4>
+            <ul class="dispositivi">
+              <li class="si"><svg><use href="#ico-desktop"/></svg><span>Desktop</span></li>
+              <li class="si"><svg><use href="#ico-laptop"/></svg><span>Laptop</span></li>
+              <li class="no"><svg><use href="#ico-smartphone"/></svg><span>Smartphone</span></li>
+              <li class="no"><svg><use href="#ico-tablet"/></svg><span>Tablet</span></li>
+            </ul>
+            <p>Soprattutto il desktop, con un monitor grande; il laptop solo in riunione.</p>
+            <h4>Stato d'animo verso il tema</h4>
+            <div class="cursore" style="--v:65%"><span>Indifferente</span><div class="pista" role="img" aria-label="Più interessato che indifferente: 65 su 100"><i></i></div><span>Interessato</span></div>
+            <div class="cursore" style="--v:80%"><span>Sulla difensiva</span><div class="pista" role="img" aria-label="Aperto: 80 su 100"><i></i></div><span>Aperto</span></div>
+            <div class="cursore" style="--v:40%"><span>Sotto pressione</span><div class="pista" role="img" aria-label="Più sotto pressione che tranquillo: 40 su 100"><i></i></div><span>Tranquillo</span></div>
+            <div class="cursore" style="--v:50%"><span>Scettico sui dati</span><div class="pista" role="img" aria-label="Tra scettico e fiducioso verso i dati: 50 su 100"><i></i></div><span>Fiducioso</span></div>
+            <h4>Cultura digitale e conoscenza del tema</h4>
+            <p class="scala"><span>Bassa</span><span>Alta</span></p>
+            <div class="barra" style="--v:95%"><span>Internet</span><div class="pista" role="img" aria-label="95 su 100"><i></i></div></div>
+            <div class="barra" style="--v:85%"><span>Smartphone</span><div class="pista" role="img" aria-label="85 su 100"><i></i></div></div>
+            <div class="barra" style="--v:50%"><span>Social</span><div class="pista" role="img" aria-label="50 su 100"><i></i></div></div>
+            <div class="barra" style="--v:45%"><span>Politiche per l'infanzia</span><div class="pista" role="img" aria-label="45 su 100"><i></i></div></div>
+            <div class="barra" style="--v:90%"><span>Statistica e indicatori</span><div class="pista" role="img" aria-label="90 su 100"><i></i></div></div>
+            <h4>Uso di internet</h4>
+            <p class="scala"><span>Mai</span><span>Spesso</span></p>
+            <div class="barra" style="--v:95%"><span>Email</span><div class="pista" role="img" aria-label="95 su 100"><i></i></div></div>
+            <div class="barra" style="--v:65%"><span>Notizie online</span><div class="pista" role="img" aria-label="65 su 100"><i></i></div></div>
+            <div class="barra" style="--v:35%"><span>Social</span><div class="pista" role="img" aria-label="35 su 100"><i></i></div></div>
+            <div class="barra" style="--v:75%"><span>Messaggistica</span><div class="pista" role="img" aria-label="75 su 100"><i></i></div></div>
+            <div class="barra" style="--v:85%"><span>Servizi PA online</span><div class="pista" role="img" aria-label="85 su 100"><i></i></div></div>
+            <div class="barra" style="--v:40%"><span>Video</span><div class="pista" role="img" aria-label="40 su 100"><i></i></div></div>
+          </div>
+
+          <div class="gancio">
+            <div><h4>Leva (UIF): bisogno</h4><p>Rispondere in poco tempo con numeri corretti e citabili.</p></div>
+            <div><h4>Leva (UIF): interesse</h4><p>Dati riutilizzabili, con un metodo che si può controllare.</p></div>
+            <div><h4>Il dato che lo riguarda</h4><p>I <strong>12</strong> indicatori vengono da <strong>8</strong> pubblicazioni diverse: nella dashboard sono in un solo file.</p></div>
+          </div>
+        </div>
+      </div>
+      <p class="rif">Anna, Marco e Salvo sono personaggi di fantasia, con ritratti generati dall'intelligenza artificiale. I valori di cursori e barre sono una stima dell'autore.</p>
 
       <h3>5.1 Matrice utenti × contenuti e servizi</h3>
       <p>Il punto di partenza è una tabella: per ogni pubblico riporta i contenuti, che si guardano, e i servizi, che si usano.</p>
@@ -477,11 +570,12 @@
         <tbody>
           <tr><td><span class="tag-p g">G</span> Genitori (Anna)</td><td class="c"><span class="simbolo alto">*</span></td><td class="c"><span class="simbolo alto">*</span></td><td class="c"><span class="simbolo alto">*</span></td><td class="c"><span class="simbolo">~</span></td><td class="c"><span class="simbolo alto">*</span></td><td class="c"><span class="simbolo alto">*</span></td><td class="c"><span class="simbolo">–</span></td><td class="c"><span class="simbolo">–</span></td><td class="c"><span class="simbolo">–</span></td></tr>
           <tr><td><span class="tag-p d">D</span> Decisori (Marco)</td><td class="c"><span class="simbolo alto">*</span></td><td class="c"><span class="simbolo">~</span></td><td class="c"><span class="simbolo alto">*</span></td><td class="c"><span class="simbolo alto">*</span></td><td class="c"><span class="simbolo alto">*</span></td><td class="c"><span class="simbolo">–</span></td><td class="c"><span class="simbolo alto">*</span></td><td class="c"><span class="simbolo alto">*</span></td><td class="c"><span class="simbolo alto">*</span></td></tr>
+          <tr><td><span class="tag-p d">D</span> Staff dei decisori (Salvo)</td><td class="c"><span class="simbolo alto">*</span></td><td class="c"><span class="simbolo">–</span></td><td class="c"><span class="simbolo alto">*</span></td><td class="c"><span class="simbolo alto">*</span></td><td class="c"><span class="simbolo alto">*</span></td><td class="c"><span class="simbolo">–</span></td><td class="c"><span class="simbolo">–</span></td><td class="c"><span class="simbolo alto">*</span></td><td class="c"><span class="simbolo alto">*</span></td></tr>
         </tbody>
       </table></div>
       <p class="rif">"Squilibri per regione" ha due forme: per i genitori una regione alla volta su 4 aree, per i decisori la heat map dei 12 indicatori.</p>
       <p>Anna e Marco hanno in comune solo mappa, classifica, zoom e la propria regione. Sul resto non si incontrano: è il primo argomento a favore di prodotti separati (§7).</p>
-      <p><strong>La dashboard non ha una persona propria.</strong> Non si rivolge a un terzo pubblico, ma allo stesso di Marco, attraverso chi lavora per lui. La scheda di Marco lo indica già: ha poco tempo, legge sintesi e titoli, e per informarsi si affida a staff e uffici della commissione. Il dossier gli dà il messaggio e le priorità; quando serve un dato in più, un confronto tra due regioni o un valore da citare in un atto, lo staff lo trova nella dashboard e lo scarica. Per questo i download della dashboard contano nel risultato chiave KR3.1, insieme a quelli del dossier.</p>
+      <p><strong>Salvo è una persona secondaria.</strong> Non rappresenta un terzo pubblico: appartiene a quello dei decisori e lavora per Marco. Marco ha poco tempo, legge sintesi e titoli e trova nel dossier il messaggio e le priorità. Quando serve un dato in più, un confronto tra due regioni o un valore da citare in un atto, se ne occupa Salvo: lo trova nella dashboard e lo scarica. La matrice mostra la differenza: a Salvo non servono né il racconto né la scheda da stampare, ma confronto, dati e metodo. Per questo la dashboard è pensata per il desktop e i suoi download contano nel risultato chiave KR3.1, insieme a quelli del dossier.</p>
 
       <h3>5.2 Le tabelle dei concorrenti</h3>
       <p>Solo dopo aver compilato la tabella del progetto, la stessa matrice è stata riempita per tre prodotti che trattano lo stesso tema: l'<em>Atlante dell'infanzia (a rischio)</em> di Save the Children, l'<em>Osservatorio sulla povertà educativa</em> di Con i Bambini e openpolis, il <em>BES dei territori</em> dell'Istat. Le tabelle sono poi confluite nel tabellone riepilogativo, diviso per pubblico. I giudizi sono dell'autore e hanno valore indicativo.</p>
@@ -540,31 +634,9 @@
 
       <h3>6.2 Identità visiva</h3>
       <ul>
-        <li><strong>Un colore per persona.</strong> Ogni prodotto veste i colori del suo lettore: corallo e pesca per Anna, che ricordano un ambulatorio pediatrico; blu e azzurro per Marco, il colore delle istituzioni.</li>
+        <li><strong>Un colore per persona.</strong> Ogni prodotto veste i colori del suo lettore: corallo e pesca per Anna, che ricordano un ambulatorio pediatrico; blu e azzurro per Marco, il colore delle istituzioni. Salvo, che lavora per Marco, ha lo stesso blu.</li>
         <li><strong>Forme diverse, stessa famiglia.</strong> La storia è fatta di capitoli, nuvolette di chat e pittogrammi; il dossier di blocchi numerati con fasce chiare e scure. Il titolo, la voce di Elena, il carattere dei titoli e i colori dei dati sono gli stessi: così si capisce che i prodotti appartengono allo stesso progetto (coerenza interna).</li>
-        <li><strong>Caratteri.</strong> Per i titoli Source Serif 4, un carattere con grazie disegnato per lo schermo, che dà alle pagine un'aria editoriale. Per testi, etichette e scale un carattere di sistema senza grazie, il più leggibile in corpo piccolo sullo schermo.</li>
-        <li><strong>Coerenza esterna.</strong> In testa e in fondo a ogni pagina c'è il logo dell'Università, e nessun logo di enti reali.</li>
       </ul>
-      <div class="campioni" aria-label="Colori dei pubblici">
-        <span><i style="background:#a8432a"></i>corallo #a8432a</span>
-        <span><i style="background:#fbe9e2"></i>pesca #fbe9e2</span>
-        <span><i style="background:#2d5277"></i>blu #2d5277</span>
-        <span><i style="background:#e4ecf5"></i>azzurro #e4ecf5</span>
-        <span><i style="background:#1d2228"></i>inchiostro #1d2228</span>
-      </div>
-      <p><strong>I colori dei dati</strong> sono gli stessi in tutti i prodotti, e ognuno ha un solo compito:</p>
-      <ul>
-        <li>tre gradazioni dello stesso blu per le fasce (sotto, in linea, sopra la media);</li>
-        <li>una scala che va dal rosso al blu passando per il grigio, centrata su 100, per le distanze dalla media;</li>
-        <li>il blu pieno per le regioni di cui parla il testo, un azzurro tenue per le altre; nel dossier l'ambra segna la regione scelta dal lettore.</li>
-      </ul>
-      <div class="campioni" aria-label="Colori dei dati">
-        <span><i style="background:#86b6ef"></i>sotto la media</span>
-        <span><i style="background:#2a78d6"></i>in linea</span>
-        <span><i style="background:#104281"></i>sopra la media</span>
-        <span><i style="background:linear-gradient(90deg,#b8322f,#eaa79f,#f0efec,#9ec5f4,#1c5cab);width:90px"></i>scala divergente (peggio · media · meglio)</span>
-        <span><i style="background:#e0a526"></i>regione scelta</span>
-      </div>
     </section>
 
     <!-- 7 -->
@@ -576,7 +648,7 @@
         <caption>I prodotti del documento B</caption>
         <thead><tr><th></th><th class="g"><a href="genitori.html" target="_blank" rel="noopener">La storia per i genitori</a></th><th class="d"><a href="decisori.html" target="_blank" rel="noopener">Il dossier per i decisori</a></th><th class="x"><a href="dashboard.html" target="_blank" rel="noopener">La dashboard</a></th></tr></thead>
         <tbody>
-          <tr><td><strong>Per chi</strong></td><td>Anna</td><td>Marco</td><td>Marco, tramite il suo staff: approfondimento del dossier</td></tr>
+          <tr><td><strong>Per chi</strong></td><td>Anna</td><td>Marco</td><td>Salvo, analista nello staff di Marco: approfondimento del dossier</td></tr>
           <tr><td><strong>Formato</strong></td><td>Racconto a capitoli che si scorre (<em>scrollytelling</em>), verticale, pensato prima per lo smartphone</td><td>Pagina breve a 5 blocchi numerati, pensata per il desktop, con indice fisso, scheda regionale stampabile e cinque approfondimenti chiusi, da aprire a richiesta</td><td>Applicazione a schermo intero per il desktop, con menu laterale a scomparsa; su smartphone il menu va in alto e i riquadri si impilano</td></tr>
           <tr><td><strong>Struttura</strong></td><td>Copertina con Sofia e Chiara; quiz iniziale; Elena si presenta; 6 capitoli (le due bambine, la mappa, il nido, il pediatra, il parco, il quiz) con barra di icone; ritorno alle bambine; quiz finale e scheda "la tua regione in 3 numeri"</td><td>Copertina con la mappa delle regioni e il referto in breve; sintesi; quadro (mappa e classifica); priorità per regione, con la scheda da scaricare; cinque approfondimenti (squilibri, confronto tra due regioni, nido-pediatra-verde, dati, metodo); firma e fonti</td><td>Barra in alto con la regione scelta; cinque pagine nel menu: Home (sei schede di sintesi, mappa, 12 indicatori, 4 aree, posizione, nido-pediatra-verde), Confronto tra due regioni, Esplora un indicatore, Download, Info e metodo</td></tr>
           <tr><td><strong>Grafici</strong></td><td>Pochi, semplificati e figurativi; cambiano mentre si legge, accompagnati dai messaggi di Elena</td><td>Completi, con valori, note e fonti; interattivi e collegati tra loro (la regione scelta si aggiorna ovunque)</td><td>Esplorativi e collegati: la regione si sceglie anche toccando la mappa e tutti i riquadri si aggiornano; titoli che si riscrivono con i dati</td></tr>
@@ -588,7 +660,7 @@
       <ul>
         <li>pubblici diversi richiedono contenuti diversi, ciascuno con il suo medium;</li>
         <li>la stessa informazione va disegnata diversamente per utenti diversi: Anna vede 100 culle, Marco la tabella dei 12 indicatori;</li>
-        <li>dispositivo, tempo, registro e interessi delle due personas non coincidono: in una pagina unica Marco avrebbe dovuto attraversare una storia emotiva che, stando alla sua scheda, salterebbe;</li>
+        <li>dispositivo, tempo, registro e interessi di Anna e Marco non coincidono: in una pagina unica Marco avrebbe dovuto attraversare una storia emotiva che, stando alla sua scheda, salterebbe;</li>
         <li>tutti i canali portano a una pagina web, l'unico posto in cui si possono misurare i KPI;</li>
         <li>dati e libreria dei grafici sono stati costruiti una volta sola: cambia solo la codifica.</li>
       </ul>

@@ -84,6 +84,7 @@ code { font-size: .88em; background: var(--carta-2); padding: 1px 5px; border-ra
 .riquadro.g { border-left-color: var(--g); } .riquadro.d { border-left-color: var(--d); }
 .riquadro h4 { margin-top: 0; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--inchiostro-2); }
 .formula { font-family: var(--serif); font-size: 1.15rem; text-align: center; margin: .8em 0; }
+.formula .passo { display: block; font-family: var(--sans, inherit); font-size: .85rem; font-weight: 600; }
 
 /* etichette di prodotto */
 .tag-p { display: inline-block; min-width: 1.7em; text-align: center; font-size: .72rem; font-weight: 700; line-height: 1.6; padding: 0 6px; border-radius: 4px; color: #fff; vertical-align: .1em; }
