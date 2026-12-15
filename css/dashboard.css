@@ -160,6 +160,11 @@ body.cruscotto { background: #eef2f7; font-size: 15px; overflow: hidden; }
 .banda-riga.attiva .banda-bg { fill: var(--marco-chiaro); }
 .tooltip { z-index: 80; }
 
+/* ---------- etichette del menu compresso ---------- */
+.menu-tip { position: fixed; z-index: 80; transform: translateY(-50%); pointer-events: none; white-space: nowrap; padding: .4rem .7rem; border-radius: 6px;
+  background: var(--navy-900); color: var(--crema); border: 1px solid var(--ambra); font-size: .82rem; font-weight: 600; line-height: 1.2; box-shadow: 0 6px 18px -6px rgba(15, 29, 46, .6); }
+.menu-tip[hidden] { display: none; }
+
 /* ---------- piede ---------- */
 .piede-app { height: 26px; margin: 0; padding: 0 14px; display: flex; align-items: center; font-size: .68rem; color: var(--muted); background: #e4e9f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 

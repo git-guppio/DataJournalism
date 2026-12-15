@@ -30,21 +30,24 @@
       <h1 class="affiora" style="--rit:.1s">Stessa età, diverse opportunità</h1>
       <p class="cop-sotto affiora" style="--rit:.2s">Dati e priorità per le politiche per l'infanzia</p>
       <p class="cop-firma affiora" style="--rit:.3s">A cura della Dott.ssa Elena Conti, pediatra</p>
+      <section class="referto affiora" style="--rit:.4s" aria-label="Il referto in breve">
+        <p class="referto-testa"><span>Referto</span><span>ITAMI · anno 2023</span></p>
+        <dl>
+          <div><dt>Esaminate</dt><dd>Le 20 regioni italiane</dd></div>
+          <div><dt>Esame</dt><dd>12 indicatori di fonte ufficiale in 4 aree: sicurezza e salute, spazio urbano, servizi, tempo libero</dd></div>
+          <div><dt>Esito</dt><dd id="ref-esito"></dd></div>
+          <div><dt>Prescrizione</dt><dd>Investire in equilibrio: una cura sola non basta</dd></div>
+        </dl>
+      </section>
     </div>
-    <aside class="referto affiora" style="--rit:.2s" aria-label="Il referto in breve">
-      <p class="referto-testa"><span>Referto</span><span>ITAMI · anno 2023</span></p>
-      <dl>
-        <div><dt>Esaminate</dt><dd>Le 20 regioni italiane</dd></div>
-        <div><dt>Esame</dt><dd>12 indicatori di fonte ufficiale in 4 aree: sicurezza e salute, spazio urbano, servizi, tempo libero</dd></div>
-        <div><dt>Esito</dt><dd id="ref-esito"></dd></div>
-        <div><dt>Prescrizione</dt><dd>Investire in equilibrio: una cura sola non basta</dd></div>
-      </dl>
-    </aside>
+    <figure class="cop-mappa affiora" style="--rit:.2s">
+      <div id="cop-mappa"></div>
+      <figcaption>
+        <span class="cop-legenda"><b>Punteggio 2023</b> <span><i class="f sotto"></i>sotto 99</span> <span><i class="f linea"></i>99-101, in linea</span> <span><i class="f sopra"></i>sopra 101</span></span>
+        Selezioni una regione per aprirne il profilo.
+      </figcaption>
+    </figure>
   </div>
-  <figure class="tessere affiora" style="--rit:.35s">
-    <div class="tessere-fila" id="tessere"></div>
-    <figcaption>Le 20 regioni in ordine di punteggio, dalla prima all'ultima: <i class="f sopra"></i>sopra la media · <i class="f linea"></i>in linea · <i class="f sotto"></i>sotto. Selezioni una tessera per aprire la regione sulla mappa.</figcaption>
-  </figure>
 </header>
 
 <!-- ============ NAVIGAZIONE ============ -->
@@ -53,12 +56,8 @@
   <ul>
     <li><a href="#sintesi">Sintesi</a></li>
     <li><a href="#quadro">Mappa</a></li>
-    <li><a href="#squilibri">Squilibri</a></li>
     <li><a href="#regione">La Sua regione</a></li>
-    <li><a href="#confronto">Confronto</a></li>
-    <li><a href="#programmazione">Tre dati</a></li>
-    <li><a href="#dati">Tabella</a></li>
-    <li><a href="#metodo">Metodo</a></li>
+    <li><a href="#approfondimenti">Approfondimenti</a></li>
   </ul>
 </nav>
 
@@ -70,7 +69,7 @@
     <div class="testa">
       <p class="occhiello affiora"><span class="num">01</span>In sintesi</p>
       <h2 class="affiora" style="--rit:.08s">Le risorse per l'infanzia non si compensano</h2>
-      <p class="lead affiora" style="--rit:.16s">Il punteggio di accoglienza misura le <strong>risorse</strong> che ogni regione offre ai bambini di 0-14 anni: servizi, ambiente, sicurezza, cultura. Non misura gli esiti individuali. 100 è il punteggio di una regione che fosse nella media in tutti i 12 indicatori; poiché lo squilibrio toglie sempre qualcosa, la media effettiva delle regioni è 99,2.</p>
+      <p class="lead affiora" style="--rit:.16s">Il punteggio di accoglienza misura le <strong>risorse</strong> che ogni regione offre ai bambini di 0-14 anni: servizi, ambiente, sicurezza, cultura. Misura soprattutto risorse, non gli esiti individuali: fanno eccezione la speranza di vita e le competenze scolastiche, usate come indicatori indiretti. <br>100 è il punteggio di una regione che fosse nella media in tutti i 12 indicatori.</p>
     </div>
     <div class="fatti">
       <div class="fatto affiora"><b><span id="k-divario">0</span> <small>punti</small></b><span id="t-divario"></span></div>
@@ -78,14 +77,6 @@
       <div class="fatto affiora" style="--rit:.24s"><b><span id="k-deboli">0</span> <small>su 20</small></b><span id="t-deboli"></span></div>
     </div>
     <p class="rimando affiora">Il messaggio per chi decide: <strong>una cura sola non basta</strong>. Eccellere in un ambito non compensa una carenza in un altro. <a href="#regione">Veda le priorità della Sua regione ↓</a></p>
-    <div class="percorsi affiora">
-      <h3>Tre domande, tre percorsi</h3>
-      <ol>
-        <li><a href="#regione"><span class="q">Quali sono le due priorità della Sua regione, e qual è il suo punto di forza?</span><span class="vai">04 · La Sua regione</span></a></li>
-        <li><a href="#quadro"><span class="q">Come si collocano le regioni, e dove sono gli squilibri?</span><span class="vai">02 · Il quadro e 03 · Gli squilibri</span></a></li>
-        <li><a href="#confronto"><span class="q">Che cosa distingue la Sua regione da quella che si vuole prendere a esempio?</span><span class="vai">05 · Il confronto</span></a></li>
-      </ol>
-    </div>
   </div>
 </section>
 
@@ -125,25 +116,13 @@
   </div>
 </section>
 
-<!-- ============ 03 SQUILIBRI ============ -->
-<section class="fascia" id="squilibri">
-  <div class="dentro">
-    <div class="testa">
-      <p class="occhiello affiora"><span class="num">03</span>Dove sono gli squilibri</p>
-      <h2 class="affiora" style="--rit:.08s">Ogni regione ha i suoi punti deboli, anche le prime</h2>
-      <p class="lead affiora" style="--rit:.16s">Due regioni con la stessa media non hanno lo stesso punteggio: scende quella che alterna eccellenze e carenze. Le celle rosse indicano dove una regione è sotto la media delle regioni; passi il mouse su una cella per leggere il valore.</p>
-    </div>
-    <div class="box alto affiora" id="d-heatmap"></div>
-  </div>
-</section>
-
-<!-- ============ 04 LA SUA REGIONE ============ -->
+<!-- ============ 03 LA SUA REGIONE ============ -->
 <section class="fascia chiara" id="regione">
   <div class="dentro">
     <div class="testa">
-      <p class="occhiello affiora no-print"><span class="num">04</span>La Sua regione</p>
+      <p class="occhiello affiora no-print"><span class="num">03</span>La Sua regione</p>
       <h2 class="affiora" style="--rit:.08s">Le priorità <span class="di-regione"></span></h2>
-      <p class="lead affiora no-print" style="--rit:.16s">Per ogni regione: il punto di forza e le due priorità, cioè gli indicatori più lontani dalla media delle regioni. La scheda si scarica in PDF e si porta in commissione.</p>
+      <p class="lead affiora no-print" style="--rit:.16s">Per ogni regione: il punto di forza e le due priorità, cioè gli indicatori più lontani dalla media delle regioni. Può scaricare la scheda in PDF e portarla in commissione.</p>
     </div>
     <div class="selettore-regione no-print">
       <label for="scelta-regione">Scelga una regione</label>
@@ -167,111 +146,108 @@
   </div>
 </section>
 
-<!-- ============ 05 CONFRONTO ============ -->
-<section class="fascia" id="confronto">
+<!-- ============ 04 APPROFONDIMENTI (riquadri chiusi: i grafici si disegnano all'apertura) ============ -->
+<section class="fascia" id="approfondimenti">
   <div class="dentro">
     <div class="testa">
-      <p class="occhiello affiora"><span class="num">05</span>Il confronto</p>
-      <h2 class="affiora" style="--rit:.08s">Due regioni a confronto sui 12 indicatori</h2>
-      <p class="lead affiora" style="--rit:.16s">La regione A è quella selezionata nel dossier. Scelga la regione B, oppure parta da uno dei confronti suggeriti.</p>
+      <p class="occhiello affiora"><span class="num">04</span>Approfondimenti</p>
+      <h2 class="affiora" style="--rit:.08s">Oltre la sintesi</h2>
+      <p class="lead affiora" style="--rit:.16s">Squilibri, confronti, dati e metodo: selezioni un tema per aprirlo. La regione scelta resta la stessa.</p>
     </div>
-    <div class="cfr-comandi">
-      <div class="cfr-sel"><label for="cfr-a"><i class="pallino a"></i>Regione A</label><select id="cfr-a"></select></div>
-      <div class="cfr-vs" aria-hidden="true">vs</div>
-      <div class="cfr-sel"><label for="cfr-b"><i class="pallino b"></i>Regione B</label><select id="cfr-b"></select></div>
-    </div>
-    <div class="tasti cfr-preset" id="cfr-preset" role="group" aria-label="Confronti suggeriti">
-      <button class="tasto" type="button" data-a="piemon" data-b="toscan">Piemonte · Toscana <small>pediatri</small></button>
-      <button class="tasto" type="button" data-a="valle " data-b="umbria">Valle d'Aosta · Umbria <small>l'equilibrio</small></button>
-      <button class="tasto" type="button" data-a="campan" data-b="trenti">Campania · Trentino-A. Adige <small>ultima e prima</small></button>
-      <button class="tasto" type="button" data-a="liguri" data-b="lombar">Liguria · Lombardia <small>la correzione</small></button>
-    </div>
-    <div class="cfr-punteggi" id="cfr-punteggi" aria-live="polite"></div>
-    <div class="box" id="d-confronto"></div>
-    <p class="cfr-sintesi" id="cfr-sintesi" aria-live="polite"></p>
-  </div>
-</section>
-
-<!-- ============ 06 TRE DATI ============ -->
-<section class="fascia chiara" id="programmazione">
-  <div class="dentro">
-    <div class="testa">
-      <p class="occhiello affiora"><span class="num">06</span>Tre dati per la programmazione</p>
-      <h2 class="affiora" style="--rit:.08s">Nido, pediatra, verde</h2>
-      <p class="lead affiora" style="--rit:.16s">Gli stessi tre indicatori raccontati alle famiglie nella <a href="genitori.html">storia per i genitori</a>, in unità originali. La regione selezionata è indicata con ▸.</p>
-    </div>
-    <div class="griglia-3">
-      <div class="box basso affiora" id="d-nido"></div>
-      <div class="box basso affiora" style="--rit:.12s" id="d-pediatra"></div>
-      <div class="box basso affiora" style="--rit:.24s" id="d-verde"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 07 TABELLA ============ -->
-<section class="fascia" id="dati">
-  <div class="dentro">
-    <div class="testa">
-      <p class="occhiello affiora"><span class="num">07</span>Tutti i dati</p>
-      <h2 class="affiora" style="--rit:.08s">I valori dei 12 indicatori, da riusare</h2>
-      <p class="lead affiora" style="--rit:.16s">Valori originali, anno 2023. Clicchi sull'intestazione di una colonna per ordinare; la riga evidenziata è la regione selezionata.</p>
-    </div>
-    <p><button class="btn secondario" id="scarica-csv" type="button">Scarica i dati (CSV)</button> <a class="link-cruscotto" href="dashboard.html">Esplori tutti i dati nella dashboard: panoramica della regione, confronto tra regioni, ogni indicatore →</a></p>
-    <div class="tabella-wrap"><table class="dati" id="tabella"><caption class="sr">Valori dei 12 indicatori e punteggio di accoglienza per regione, anno 2023</caption></table></div>
-  </div>
-</section>
-
-<!-- ============ 08 METODO ============ -->
-<section class="fascia chiara" id="metodo">
-  <div class="dentro">
-    <div class="testa">
-      <p class="occhiello affiora"><span class="num">08</span>Il metodo</p>
-      <h2 class="affiora" style="--rit:.08s">Perché non basta fare la media</h2>
-      <p class="lead affiora" style="--rit:.16s">Se ci si fermasse alla media dei punteggi, un nido eccellente potrebbe coprire la mancanza di pediatri. Il metodo di Mazziotta-Pareto sottrae alla media una quota che cresce quanto più i punteggi sono lontani tra loro. Cambi l'ordinamento e osservi quali regioni si spostano.</p>
-    </div>
-
-    <div class="media-itami affiora" id="media-itami">
-      <div class="mi-testa">
-        <p class="mi-domanda">Ordinare le regioni per</p>
-        <div class="interruttore" role="group" aria-label="Criterio di ordinamento delle regioni">
-          <button type="button" class="tasto" data-ord="media" aria-pressed="false">Media dei 12 punteggi</button>
-          <button type="button" class="tasto" data-ord="itami" aria-pressed="true">Punteggio ITAMI</button>
+    <div class="appr-lista">
+      <details class="appr" id="squilibri">
+        <summary><span class="appr-tema">Gli squilibri</span><h3>Ogni regione ha i suoi punti deboli, anche le prime</h3></summary>
+        <div class="appr-corpo">
+        <p class="lead">Due regioni con la stessa media non hanno lo stesso punteggio: scende quella che alterna eccellenze e carenze. Le celle rosse indicano dove una regione è sotto la media delle regioni; passi il mouse su una cella per leggere il valore.</p>
+        <div class="box alto" id="d-heatmap"></div>
+        <button class="appr-chiudi" type="button">Chiuda l'approfondimento ↑</button>
         </div>
-      </div>
-      <p class="mi-legenda"><i class="l-media"></i>media dei 12 punteggi <i class="l-pen"></i>quanto toglie lo squilibrio <i class="l-itami"></i>punteggio ITAMI</p>
-      <div class="mi-grafico" id="mi-grafico" role="img" aria-label="Per ogni regione: media dei 12 punteggi standardizzati e punteggio ITAMI, che è la media meno la quota tolta dallo squilibrio. Anno 2023."></div>
-      <p class="mi-esito" id="mi-esito" aria-live="polite"></p>
-      <p class="formula">ITAMI = M − S × CV, con CV = S ÷ M</p>
-      <p class="nota">M e S sono media e scarto dei 12 punteggi standardizzati della regione: più i punteggi si allontanano dalla loro media, più cresce la quota sottratta (Mazziotta e Pareto, 2016). Lo squilibrio toglie da 0,2 a 2,4 punti, mentre tra la prima e l'ultima regione ce ne sono quasi 15: sposta le regioni di metà classifica, il divario dipende soprattutto dal livello delle risorse. Fonte: elaborazione dell'autore (indice ITAMI) su dati Istat e Ministero della Salute, anno 2023.</p>
-    </div>
+      </details>
+      <details class="appr" id="confronto">
+        <summary><span class="appr-tema">Il confronto</span><h3>Due regioni a confronto sui 12 indicatori</h3></summary>
+        <div class="appr-corpo">
+        <p class="lead">La regione A è quella selezionata nel dossier. Scelga la regione B, oppure parta da uno dei confronti suggeriti.</p>
+        <div class="cfr-comandi">
+          <div class="cfr-sel"><label for="cfr-a"><i class="pallino a"></i>Regione A</label><select id="cfr-a"></select></div>
+          <div class="cfr-vs" aria-hidden="true">vs</div>
+          <div class="cfr-sel"><label for="cfr-b"><i class="pallino b"></i>Regione B</label><select id="cfr-b"></select></div>
+        </div>
+        <div class="tasti cfr-preset" id="cfr-preset" role="group" aria-label="Confronti suggeriti">
+          <button class="tasto" type="button" data-a="piemon" data-b="toscan">Piemonte · Toscana <small>pediatri</small></button>
+          <button class="tasto" type="button" data-a="valle " data-b="umbria">Valle d'Aosta · Umbria <small>l'equilibrio</small></button>
+          <button class="tasto" type="button" data-a="sicili" data-b="trenti">Sicilia · Trentino-A. Adige <small>ultima e prima</small></button>
+          <button class="tasto" type="button" data-a="liguri" data-b="lombar">Liguria · Lombardia <small>incidenti</small></button>
+        </div>
+        <div class="cfr-punteggi" id="cfr-punteggi" aria-live="polite"></div>
+        <div class="box" id="d-confronto"></div>
+        <p class="cfr-sintesi" id="cfr-sintesi" aria-live="polite"></p>
+        <button class="appr-chiudi" type="button">Chiuda l'approfondimento ↑</button>
+        </div>
+      </details>
+      <details class="appr" id="programmazione">
+        <summary><span class="appr-tema">Tre dati per la programmazione</span><h3>Nido, pediatra, verde: ogni dato ha una classifica diversa</h3></summary>
+        <div class="appr-corpo">
+        <p class="lead">Gli stessi tre indicatori raccontati alle famiglie nella <a href="genitori.html">storia per i genitori</a>, in unità originali. La regione selezionata è indicata con ▸.</p>
+        <div class="griglia-3">
+          <div class="box basso" id="d-nido"></div>
+          <div class="box basso" id="d-pediatra"></div>
+          <div class="box basso" id="d-verde"></div>
+        </div>
+        <button class="appr-chiudi" type="button">Chiuda l'approfondimento ↑</button>
+        </div>
+      </details>
+      <details class="appr" id="dati">
+        <summary><span class="appr-tema">Tutti i dati</span><h3>I valori dei 12 indicatori, da consultare</h3></summary>
+        <div class="appr-corpo">
+        <p class="lead">Valori originali, anno 2023. Clicchi sull'intestazione di una colonna per ordinare; la riga evidenziata è la regione selezionata.</p>
+        <p><button class="btn secondario" id="scarica-csv" type="button">Scarica i dati (CSV)</button> <a class="link-cruscotto" href="dashboard.html">Esplori tutti i dati nella dashboard: panoramica della regione, confronto tra regioni, ogni indicatore →</a></p>
+        <div class="tabella-wrap"><table class="dati" id="tabella"><caption class="sr">Valori dei 12 indicatori e punteggio di accoglienza per regione, anno 2023</caption></table></div>
+        <button class="appr-chiudi" type="button">Chiuda l'approfondimento ↑</button>
+        </div>
+      </details>
+      <details class="appr" id="metodo">
+        <summary><span class="appr-tema">Il metodo</span><h3>Perché non basta fare la media</h3></summary>
+        <div class="appr-corpo">
+        <p class="lead">Se ci si fermasse alla media dei punteggi, un nido eccellente potrebbe coprire la mancanza di pediatri. Il metodo di Mazziotta-Pareto sottrae alla media una quota che cresce quanto più i punteggi sono lontani tra loro. Cambi l'ordinamento e osservi quali regioni si spostano.</p>
+        <div class="media-itami" id="media-itami">
+          <div class="mi-testa">
+            <p class="mi-domanda">Ordinare le regioni per</p>
+            <div class="interruttore" role="group" aria-label="Criterio di ordinamento delle regioni">
+              <button type="button" class="tasto" data-ord="media" aria-pressed="false">Media dei 12 punteggi</button>
+              <button type="button" class="tasto" data-ord="itami" aria-pressed="true">Punteggio ITAMI</button>
+            </div>
+          </div>
+          <p class="mi-legenda"><i class="l-media"></i>media dei 12 punteggi <i class="l-pen"></i>quanto toglie lo squilibrio <i class="l-itami"></i>punteggio ITAMI</p>
+          <div class="mi-grafico" id="mi-grafico" role="img" aria-label="Per ogni regione: media dei 12 punteggi standardizzati e punteggio ITAMI, che è la media meno la quota tolta dallo squilibrio. Anno 2023."></div>
+          <p class="mi-esito" id="mi-esito" aria-live="polite"></p>
+          <p class="formula">ITAMI = M − S × CV, con CV = S ÷ M</p>
+          <p class="nota">M e S sono media e scarto dei 12 punteggi standardizzati della regione: più i punteggi si allontanano dalla loro media, più cresce la quota sottratta (Mazziotta e Pareto, 2016). Lo squilibrio toglie da 0,3 a 2,2 punti, mentre tra la prima e l'ultima regione ce ne sono quasi 15: cambia l'ordine tra regioni vicine, il divario dipende soprattutto dal livello delle risorse. Fonte: elaborazione dell'autore (indice ITAMI) su dati Istat e Ministero della Salute, anno 2023.</p>
+        </div>
 
-    <div class="metodo-col">
-      <ul class="metodo-lista">
-        <li><strong>12 indicatori in 4 domini</strong> (sicurezza e salute, spazio urbano, servizi, tempo libero), anno 2023, da Istat (BES, BES dei territori 2025, Noi Italia, incidenti stradali, nidi, non profit, mobilità urbana) e Ministero della Salute (Annuario SSN 2023).</li>
-        <li><strong>Standardizzazione</strong>: z-score con media 100 e deviazione standard 10, con polarità allineata (valori alti = situazione migliore).</li>
-        <li><strong>Aggregazione</strong>: indice di Mazziotta-Pareto (MPI), non compensativo: la media dei 12 valori viene ridotta in proporzione alla loro variabilità.</li>
-        <li><strong>Qualità della scuola</strong>: sub-indice di partecipazione alla scuola dell'infanzia e competenze INVALSI (Min-Max 70-130 + MPI). Per il Trentino-Alto Adige i dati INVALSI sono la media delle due Province autonome.</li>
-        <li><strong>Correzione</strong>: morti e feriti tra i bambini pedoni sono rapportati ai residenti di 0-14 anni (Istat, 1° gennaio 2023), invece del valore assoluto usato nella prima versione dell'indice. La correzione cambia le posizioni intermedie, non la testa e la coda della classifica (grafico a lato).</li>
-        <li><strong>Limiti</strong>: indice relativo (dice come sta una regione rispetto alle altre, non se le risorse sono sufficienti); differenze di 1-2 punti non vanno lette come significative; verde, trasporto pubblico, piste ciclabili e qualità dell'aria si riferiscono ai comuni capoluogo; un solo anno di dati; nelle regioni piccole gli incidenti sono pochi e il tasso è instabile.</li>
-      </ul>
-      <div class="box basso" id="d-slope">
-        <figure class="figura" style="margin:0">
-          <p class="titolo">La correzione sposta Lombardia e Liguria, non la testa e la coda</p>
-          <p class="sottotitolo">Posizione in classifica con SICU_1 in valore assoluto (originale) e in tasso per 100.000 residenti 0-14 (corretta)</p>
-          <div class="area"></div>
-          <p class="fonte">Fonte: elaborazione dell'autore su dati Istat e Ministero della Salute, anno 2023.</p>
-        </figure>
-      </div>
+        <div>
+          <ul class="metodo-lista">
+            <li><strong>12 indicatori in 4 domini</strong> (sicurezza e salute, spazio urbano, servizi, tempo libero), anno 2023 (2022 per biblioteche e musei), da Istat (BES, BES dei territori 2025, Noi Italia, incidenti stradali, nidi, non profit, dati ambientali nelle città) e Ministero della Salute (Annuario SSN 2023).</li>
+            <li><strong>Standardizzazione</strong>: z-score con media 100 e deviazione standard 10, con polarità allineata (valori alti = situazione migliore).</li>
+            <li><strong>Aggregazione</strong>: indice di Mazziotta-Pareto (MPI), non compensativo: la media dei 12 valori viene ridotta in proporzione alla loro variabilità.</li>
+            <li><strong>Qualità della scuola</strong>: sub-indice di partecipazione alla scuola dell'infanzia e competenze INVALSI (Min-Max 70-130 + MPI). </li>
+            <li><strong>Bambini per pediatra</strong>: residenti di 0-13 anni. Per il Trentino-Alto Adige il valore è ricavato dal totale dei bambini e dei pediatri delle due Province autonome.</li>
+            <li><strong>Incidenti</strong>: morti e feriti tra i bambini pedoni sono rapportati ai residenti di 0-14 anni (Istat, 1° gennaio 2023), così le regioni grandi e piccole sono confrontabili.</li>
+            <li><strong>Limiti</strong>: indice relativo (dice come sta una regione rispetto alle altre, non se le risorse sono sufficienti); differenze di 1-2 punti non vanno lette come significative; verde, trasporto pubblico, piste ciclabili e qualità dell'aria si riferiscono ai comuni capoluogo; un solo anno di dati; associazioni, biblioteche e musei sono molto correlati tra loro; nelle regioni piccole gli incidenti sono pochi e il tasso è instabile.</li>
+          </ul>
+        </div>
+        <button class="appr-chiudi" type="button">Chiuda l'approfondimento ↑</button>
+        </div>
+      </details>
     </div>
   </div>
 </section>
 
-<!-- ============ 09 CHI FIRMA E FONTI ============ -->
+<!-- ============ 05 CHI FIRMA E FONTI ============ -->
 <section class="fascia scura chiusura" id="fonti">
   <div class="dentro">
     <div class="chiusura-griglia">
       <div>
-        <p class="occhiello affiora"><span class="num">09</span>La firma e le fonti</p>
+        <p class="occhiello affiora"><span class="num">05</span>La firma e le fonti</p>
         <h2 class="affiora" style="--rit:.08s">Una cura sola non basta</h2>
         <ul class="cta-lista affiora" style="--rit:.16s">
           <li><b>Se programma i servizi</b> Scarichi la scheda della Sua regione e la porti in commissione. <a href="#regione">Alla scheda ↑</a></li>
@@ -288,7 +264,7 @@
     <div class="fonti">
       <h3>Fonti</h3>
       <ul>
-        <li>Istat, <a href="https://www.istat.it/notizia/bes-dei-territori-edizione-2025/">BES dei territori, edizione 2025</a>; Istat, <a href="https://www.istat.it/comunicato-stampa/incidenti-stradali-in-italia-2023/">Incidenti stradali 2023</a>; Istat, Offerta di nidi e servizi integrativi 2023; Istat, Report Non Profit 2023; Istat, Noi Italia; Istat, popolazione residente al 1° gennaio 2023.</li>
+        <li>Istat, <a href="https://www.istat.it/notizia/bes-dei-territori-edizione-2025/">BES dei territori, edizione 2025</a>; Istat, <a href="https://www.istat.it/wp-content/uploads/2025/11/appendice-statistica-bes-2024-1.zip">BES – Rapporto nazionale 2024, appendice statistica</a> (PM2.5); Istat, <a href="https://www.istat.it/wp-content/uploads/2025/07/MOBILITA_URBANA_2023.xlsx">Dati ambientali nelle città – Mobilità urbana 2023</a> ed <a href="https://www.istat.it/wp-content/uploads/2025/07/ENERGIA_2023.xlsx">Energia 2023</a> (superficie dei capoluoghi); Istat, <a href="https://www.istat.it/comunicato-stampa/incidenti-stradali-in-italia-2023/">Incidenti stradali 2023</a>; Istat, Offerta di nidi e servizi integrativi 2023; Istat, Report Non Profit 2023; Istat, <a href="https://noi-italia.istat.it/home.php">Noi Italia 2026</a> (biblioteche e musei, 2022); Istat, popolazione residente al 1° gennaio 2023.</li>
         <li>Ministero della Salute, <a href="https://www.salute.gov.it/new/it/pubblicazione/annuario-statistico-del-servizio-sanitario-nazionale-anno-2023/">Annuario statistico del SSN, anno 2023</a>.</li>
         <li>Mazziotta M., Pareto A., 2016, <i>On a Generalized Non-compensatory Composite Index for Measuring Socio-economic Phenomena</i>, Social Indicators Research, 127(3), 979–1004.</li>
         <li>Confini regionali: openpolis/geojson-italy (CC-BY 4.0).</li>
@@ -301,7 +277,8 @@
 
 <footer class="piede">
   <div class="dentro">
-    <p>Progetto di Luca Abrusci · Master in Data Science, Università degli Studi di Roma "Tor Vergata" · Corso di Data Journalism and Storytelling, a.a. 2025-2026 · <a href="index.html">Relazione sul progetto</a></p>
+    <a class="torna-relazione" href="index.html">← Torni alla relazione sul progetto</a>
+    <p>Progetto di Luca Abrusci · Master in Data Science, Università degli Studi di Roma "Tor Vergata" · Corso di Data Journalism and Storytelling, a.a. 2025-2026</p>
     <img src="img/logo_tor_vergata.png" alt="Università degli Studi di Roma Tor Vergata">
   </div>
 </footer>

@@ -101,10 +101,10 @@
     }
     caso(step) {
       if (step <= 1) return { nome: "Italia", v: D.riferimenti.nidi_italia_2023 };
-      if (step === 2) return { nome: "Campania", v: PER_KEY.get("campan").valori.SERV_1, nota: "la regione di Chiara" };
-      if (step === 3) return { nome: "Umbria", v: PER_KEY.get("umbria").valori.SERV_1 };
+      if (step === 2) return { nome: "Campania", v: PER_KEY.get("campan").valori.SER_1, nota: "la regione di Chiara" };
+      if (step === 3) return { nome: "Umbria", v: PER_KEY.get("umbria").valori.SER_1 };
       const r = PER_KEY.get(stato.sel || "campan");
-      return { nome: r.nome, v: r.valori.SERV_1, nota: stato.sel ? "la tua regione" : "la regione di Chiara" };
+      return { nome: r.nome, v: r.valori.SER_1, nota: stato.sel ? "la tua regione" : "la regione di Chiara" };
     }
     update({ step }) {
       const { w, h } = misura(this.c.area);
@@ -141,14 +141,14 @@
     constructor(el) {
       this.c = cornice(el, {
         titolo: "Quanti bambini aspettano lo stesso pediatra",
-        sottotitolo: "Residenti di 0-14 anni per pediatra di libera scelta, anno 2023. Più figure ci sono, più bambini deve seguire ogni pediatra",
+        sottotitolo: "Residenti di 0-13 anni per pediatra di libera scelta, anno 2023. Più figure ci sono, più bambini deve seguire ogni pediatra",
         fonte: "Fonte: Ministero della Salute, Annuario statistico del SSN 2023; elaborazione dell'autore. Media semplice delle 20 regioni.",
         legenda: `<span><svg width="16" height="16" viewBox="0 0 24 24"><path d="${BIMBO}" fill="#2a78d6"/></svg>= 100 bambini</span><span><svg width="16" height="16" viewBox="0 0 24 24"><path d="${BIMBO}" fill="var(--corallo)"/><path d="${CROCE}" fill="#fff"/></svg>il pediatra</span>`,
       });
     }
     righe(step) {
-      const media = { k: "media", nome: "Media delle regioni", v: D.medie_regioni.SERV_3 };
-      const reg = key => { const r = PER_KEY.get(key); return { k: key, nome: r.nome, v: r.valori.SERV_3 }; };
+      const media = { k: "media", nome: "Media delle regioni", v: D.medie_regioni.SER_3 };
+      const reg = key => { const r = PER_KEY.get(key); return { k: key, nome: r.nome, v: r.valori.SER_3 }; };
       if (step === 0) return [media];
       const rr = [reg("piemon"), media, reg("toscan")];
       if (step >= 2 && stato.sel && !["piemon", "toscan"].includes(stato.sel)) rr.push({ ...reg(stato.sel), tua: true });
@@ -198,7 +198,7 @@
         sottotitolo: "Punteggio di accoglienza per regione (100 = regione nella media in tutti i 12 indicatori), anno 2023. Tocca una regione per sceglierla",
       }),
       new G.Classifica("#fig-quadro-barre", {
-        titolo: "Quindici punti separano la prima regione dall'ultima",
+        titolo: "Quasi quindici punti separano la prima regione dall'ultima",
         sottotitolo: "Punteggio di accoglienza per regione, distanza da 100 (regione nella media in tutti i 12 indicatori), anno 2023",
       }),
     ],
@@ -244,7 +244,7 @@
       : `E la tua regione? ${scegli}`;
     $("tua-equilibrio").textContent = r ? `Nel grafico vedi la tua regione, ${r.nome}.` : "Nel grafico vedi la Campania, la regione di Chiara.";
     if (r) {
-      const n = r.valori.SERV_1, p = r.valori.SERV_3, v = r.valori.URB_1, mp = D.medie_regioni.SERV_3;
+      const n = r.valori.SER_1, p = r.valori.SER_3, v = r.valori.URB_1, mp = D.medie_regioni.SER_3;
       $("tua-nido").innerHTML = `E nella tua regione? ${maiuscola(inR(r))} ci sono <strong>${f1(n)} posti ogni 100 bambini</strong>: ` +
         (n >= 45 ? "già sopra il nuovo obiettivo europeo per il 2030." : n >= 33 ? "sopra l'obiettivo europeo del 33, ma ancora lontano dal 45 del 2030." : "sotto l'obiettivo europeo del 33.");
       $("tua-pediatra").innerHTML = `E ${inR(r)}? <strong>${f0(p)} bambini per ogni pediatra</strong>, ${p > mp ? "più" : "meno"} della media delle regioni (${f0(mp)}).` +
@@ -327,7 +327,7 @@
   /* ================= quiz ================= */
   const OPZ_POS = [["sopra", "Sopra la media"], ["in linea", "In linea"], ["sotto", "Sotto la media"]];
   const OPZ_NIDO = [["lombar", "Lombardia"], ["umbria", "Umbria"], ["lazio", "Lazio"]];
-  const NIDO_GIUSTA = d3.greatest(REG, r => r.valori.SERV_1).key;
+  const NIDO_GIUSTA = d3.greatest(REG, r => r.valori.SER_1).key;
   const opzioniRegioni = sel => REG.slice().sort((a, b) => a.nome.localeCompare(b.nome, "it")).forEach(r => {
     const o = document.createElement("option"); o.value = r.key; o.textContent = r.nome; sel.appendChild(o);
   });
@@ -371,12 +371,12 @@
     const pre = stato.pre;
     const okPre = pre.pos && pre.nido ? (pre.pos === PER_KEY.get(pre.regione || reg).fascia) + (pre.nido === NIDO_GIUSTA) : null;
     esito.innerHTML = `Risposte corrette: <strong>${ok} su 2</strong>` + (okPre !== null ? ` (all'inizio: ${okPre} su 2).` : ".") +
-      ` Il record dei posti al nido è dell'<strong>Umbria</strong>: ${f1(PER_KEY.get("umbria").valori.SERV_1)} ogni 100 bambini.`;
+      ` Il record dei posti al nido è dell'<strong>Umbria</strong>: ${f1(PER_KEY.get("umbria").valori.SER_1)} ogni 100 bambini.`;
     schedaTua(r);
     registraKPI("quiz-esito", { ok, okPre });
   }
   function schedaTua(r) {
-    const m = D.medie_regioni, n = r.valori.SERV_1, p = r.valori.SERV_3, v = r.valori.URB_1;
+    const m = D.medie_regioni, n = r.valori.SER_1, p = r.valori.SER_3, v = r.valori.URB_1;
     const debole = Object.entries(r.domini).sort((a, b) => a[1] - b[1])[0];
     const nomeDom = D.domini.find(d => d.id === debole[0]).nome.toLowerCase();
     const box = $("scheda-tua");
@@ -385,7 +385,7 @@
       `<p class="posto">${r.rank}° posto su 20 · punteggio ${f1(r.itami)} · ${NOME_FASCIA[r.fascia]}. L'area da migliorare è ${nomeDom}.</p>` +
       `<div class="tre">` +
       `<div><b>${f1(n)}</b><span>posti al nido ogni 100 bambini</span><em>obiettivo UE: 33</em></div>` +
-      `<div><b>${f0(p)}</b><span>bambini per ogni pediatra</span><em>media delle regioni: ${f0(m.SERV_3)}</em></div>` +
+      `<div><b>${f0(p)}</b><span>bambini per ogni pediatra</span><em>media delle regioni: ${f0(m.SER_3)}</em></div>` +
       `<div><b>${f1(v)} m²</b><span>di verde per abitante nei capoluoghi</span><em>${posVerde(r)}ª regione su 20</em></div>` +
       `</div>`;
     stato.testoCondivisione = `${r.nome} è al ${r.rank}° posto su 20 per le risorse dedicate ai bambini: ${f1(n)} posti al nido ogni 100 bambini, ${f0(p)} bambini per pediatra. E la tua regione?`;

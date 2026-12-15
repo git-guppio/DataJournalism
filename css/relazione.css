@@ -74,6 +74,8 @@ article.rel li { margin-bottom: .35em; }
 .lead { font-size: 1.1rem; color: var(--inchiostro-2); }
 .rif { color: var(--inchiostro-3); font-size: .85em; }
 .nota { font-size: .86rem; color: var(--inchiostro-2); }
+.scarica { border-left: 4px solid var(--inchiostro); padding: .5em 0 .5em 1em; }
+.scarica a { font-weight: 600; }
 code { font-size: .88em; background: var(--carta-2); padding: 1px 5px; border-radius: 4px; }
 
 /* riquadri */
@@ -98,6 +100,10 @@ article.rel thead th a { color: inherit; }
 article.rel tbody tr:last-child td { border-bottom: 0; }
 article.rel tbody th { font-weight: 600; background: var(--carta-2); }
 article.rel td.c, article.rel th.c { text-align: center; }
+/* simboli delle matrici (§5): grandi, scuri e centrati nella riga; * e ^ nascono in alto e vanno abbassati */
+.simbolo { display: inline-block; font-size: 1.7rem; line-height: 1; font-weight: 700; color: var(--inchiostro); vertical-align: middle; }
+.simbolo.alto { position: relative; top: .2em; }
+article.rel caption b { font-size: 1.3em; line-height: 1; color: var(--inchiostro); }
 article.rel td.n, article.rel th.n { text-align: right; font-variant-numeric: tabular-nums; }
 article.rel tr.noi td { background: #fbfaf6; font-weight: 600; }
 .tab + .rif, .tab + p.rif { margin-top: .2em; }
@@ -283,4 +289,9 @@ footer.rel-piede img { height: 40px; }
   .persona h4 { margin: .8em 0 .25em; font-size: 8.2pt; }
   .persona .dispositivi svg { width: 24px; height: 24px; }
   .persona .gancio { padding: 8px 12px; }
+}
+
+/* link ai prodotti: si aprono in una nuova scheda, cosi' la relazione resta aperta dov'era */
+@media screen {
+  a[target="_blank"]:not(.porta)::after, .porta strong::after { content: " ↗"; content: " ↗" / " (si apre in una nuova scheda)"; font-family: system-ui, sans-serif; font-size: .8em; font-weight: 400; }
 }

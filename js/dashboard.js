@@ -20,35 +20,36 @@
     "Molise": "MOL", "Abruzzo": "ABR", "Lazio": "LAZ", "Basilicata": "BAS", "Liguria": "LIG", "Piemonte": "PIE",
     "Puglia": "PUG", "Calabria": "CAL", "Sicilia": "SIC", "Campania": "CAM" };
   const UNITA_BREVE = {
-    SICU_1: "per 100.000 bambini", SICU_2: "anni", SICU_3: "% di misurazioni", URB_1: "m²/ab.",
-    URB_2: "km/100 km²", URB_3: "posti-km/ab.", SERV_1: "posti/100 bambini", SERV_2: "punti",
-    SERV_3: "bambini/pediatra", LIB_1: "per 10.000 ab.", LIB_2: "per 100.000 ab.", LIB_3: "per 100.000 ab.",
+    SIC_1: "per 100.000 bambini", SIC_2: "anni", SIC_3: "% di misurazioni", URB_1: "m²/ab.",
+    URB_2: "km/100 km²", URB_3: "posti-km/ab.", SER_1: "posti/100 bambini", SER_2: "punti",
+    SER_3: "bambini/pediatra", LIB_1: "per 10.000 ab.", LIB_2: "per 100.000 ab.", LIB_3: "per 100.000 ab.",
   };
   const FONTE = {
-    SICU_1: "Istat, Incidenti stradali in Italia 2023; popolazione 0-14 al 1° gennaio 2023 (POSAS)",
-    SICU_2: "Istat, BES dei territori, edizione 2025",
-    SICU_3: "Istat, BES – Rapporto nazionale (comuni capoluogo)",
+    SIC_1: "Istat, Incidenti stradali in Italia 2023; popolazione 0-14 al 1° gennaio 2023 (POSAS)",
+    SIC_2: "Istat, BES dei territori, edizione 2025",
+    SIC_3: "Istat, BES – Rapporto nazionale (comuni capoluogo)",
     URB_1: "Istat, BES dei territori, edizione 2025 (comuni capoluogo)",
-    URB_2: "Istat, Dati ambientali nelle città – Mobilità urbana 2023 (comuni capoluogo)",
+    URB_2: "Istat, Dati ambientali nelle città 2023 – Mobilità urbana ed Energia (comuni capoluogo)",
     URB_3: "Istat, BES dei territori, edizione 2025 (comuni capoluogo)",
-    SERV_1: "Istat, Offerta di nidi e servizi integrativi per la prima infanzia 2023",
-    SERV_2: "Istat, BES dei territori 2025: scuola dell'infanzia e competenze INVALSI (sub-indice)",
-    SERV_3: "Ministero della Salute, Annuario statistico del SSN 2023",
+    SER_1: "Istat, Offerta di nidi e servizi integrativi per la prima infanzia 2023",
+    SER_2: "Istat, BES dei territori 2025: scuola dell'infanzia e competenze INVALSI (sub-indice)",
+    SER_3: "Ministero della Salute, Annuario statistico del SSN 2023",
     LIB_1: "Istat, Report Non Profit 2023",
-    LIB_2: "Istat, Noi Italia",
-    LIB_3: "Istat, Noi Italia",
+    LIB_2: "Istat, Noi Italia 2026 (dati 2022)",
+    LIB_3: "Istat, Noi Italia 2026 (dati 2022)",
   };
   const AVVISO = {
-    SICU_1: "Nelle regioni piccole i casi sono pochi (0 in Molise, 3 in Valle d'Aosta): il tasso è instabile.",
-    SICU_3: "Dati dei soli comuni capoluogo.",
+    SIC_1: "Nelle regioni piccole i casi sono pochi (0 in Molise, 3 in Valle d'Aosta): il tasso è instabile.",
+    SIC_3: "Dati dei soli comuni capoluogo.",
     URB_1: "Dati dei soli comuni capoluogo; distribuzione molto sbilanciata (Trentino-Alto Adige e Molise oltre 300 m²).",
     URB_2: "Dati dei soli comuni capoluogo.", URB_3: "Dati dei soli comuni capoluogo.",
-    SERV_3: "Conta i residenti di 0-14 anni, ma la scelta del pediatra è obbligatoria solo fino a 6 anni.",
+    SER_3: "Conta i residenti di 0-13 anni, ma la scelta del pediatra è obbligatoria solo fino a 6 anni.",
+    LIB_2: "Dato 2022, l'ultimo disponibile.", LIB_3: "Dato 2022, l'ultimo disponibile.",
   };
   const NOME_DOM = Object.fromEntries(D.domini.map(d => [d.id, d.nome]));
   const ind = c => IND.find(i => i.codice === c);
   const negativo = c => ind(c).polarita === "-";
-  const fmtVal = (c, v) => (["URB_3", "SERV_3"].includes(c) ? f0(v) : f1(v));
+  const fmtVal = (c, v) => (["URB_3", "SER_3"].includes(c) ? f0(v) : f1(v));
   const NOME_FASCIA = { sotto: "sotto la media", "in linea": "in linea con la media", sopra: "sopra la media" };
   const CLASSE_FASCIA = { sotto: "f-sotto", "in linea": "f-linea", sopra: "f-sopra" };
   const HEX_FASCIA = { sotto: "#86b6ef", "in linea": "#2a78d6", sopra: "#104281" };
@@ -74,7 +75,7 @@
     pagina: PAGINE.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home",
     sel: (trova(q.get("regione")) || PER_KEY.get("piemon")).key,
     b: (trova(q.get("b")) || PER_KEY.get("toscan")).key,
-    ind: IND.some(i => i.codice === q.get("ind")) ? q.get("ind") : "SERV_1",
+    ind: IND.some(i => i.codice === q.get("ind")) ? q.get("ind") : "SER_1",
     unita: q.get("unita") === "punteggi" ? "punteggi" : "valori",
     unitaTab: "valori",
   };
@@ -228,7 +229,7 @@
   }
   function tre(r) {
     $("h-tre").innerHTML = "";
-    ["SERV_1", "SERV_3", "URB_1"].forEach(c => {
+    ["SER_1", "SER_3", "URB_1"].forEach(c => {
       const v = r.valori[c], md = D.medie_regioni[c], pos = posInd(r, c);
       const card = d3.select("#h-tre").append("div").attr("class", "tre-card");
       card.append("span").attr("class", "t-nome").text(ind(c).breve);
@@ -403,7 +404,7 @@
       const r = PER_KEY.get(stato.sel);
       salva(`itami_2023_${r.key.trim()}.csv`, ["indicatore;codice;area;valore;unita;punteggio;media_regioni;posizione_su_20;fonte",
         ...IND.map(i => [i.breve, i.codice, NOME_DOM[i.dominio], num(r.valori[i.codice]), i.unita, num(r.z[i.codice]), num(D.medie_regioni[i.codice]), posInd(r, i.codice), FONTE[i.codice]].join(";")),
-        ["Punteggio ITAMI", "ITAMI", "", num(r.itami), "punteggio composito", "", "99,15", r.rank, "Elaborazione dell'autore"].join(";")],
+        ["Punteggio ITAMI", "ITAMI", "", num(r.itami), "punteggio composito", "", "99,16", r.rank, "Elaborazione dell'autore"].join(";")],
         testa.concat([`# Regione: ${r.nome} (${r.area}), ${NOME_FASCIA[r.fascia]}`]));
     } else {
       salva("itami_2023_metadati.csv", ["codice;indicatore;descrizione;area;unita;verso;fonte",
@@ -463,6 +464,28 @@
       registraKPI("copia-link", urlVista());
     });
     const app = $("app"), apri = $("menu-apri");
+    // etichette del menu: solo quando e' compresso (aperto, o in alto sugli schermi stretti, i nomi si leggono gia')
+    const tip = document.createElement("div");
+    tip.className = "menu-tip"; tip.hidden = true; tip.setAttribute("aria-hidden", "true");
+    document.body.appendChild(tip);
+    const stretto = window.matchMedia("(max-width: 1000px), (max-height: 620px)");   // come in dashboard.css
+    const nascondi = () => { tip.hidden = true; };
+    const etichetta = el => {
+      if (app.classList.contains("menu-aperto") || stretto.matches) return nascondi();
+      const b = el.getBoundingClientRect();
+      tip.textContent = el === apri ? "Apra il menu" : el.textContent.trim();
+      tip.style.left = `${$("menu").getBoundingClientRect().right + 8}px`;
+      tip.style.top = `${b.top + b.height / 2}px`;
+      tip.hidden = false;
+    };
+    [apri, ...document.querySelectorAll(".menu-voci a")].forEach(el => {
+      el.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") etichetta(el); });
+      el.addEventListener("pointerleave", nascondi);
+      el.addEventListener("focus", () => { if (el.matches(":focus-visible")) etichetta(el); });
+      el.addEventListener("blur", nascondi);
+      el.addEventListener("click", nascondi);
+    });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") nascondi(); });
     apri.addEventListener("click", () => { const a = app.classList.toggle("menu-aperto"); apri.setAttribute("aria-expanded", a); setTimeout(() => DISEGNA[stato.pagina](), 280); });
     addEventListener("hashchange", () => { const p = location.hash.slice(1); if (PAGINE.includes(p) && p !== stato.pagina) mostra(p, true); });
 

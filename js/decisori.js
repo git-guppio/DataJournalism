@@ -9,11 +9,11 @@
   const $ = id => document.getElementById(id);
 
   const UNITA_BREVE = {
-    SICU_1: "per 100.000 bambini", SICU_2: "anni", SICU_3: "% di misurazioni", URB_1: "m²/ab.",
-    URB_2: "km/100 km²", URB_3: "posti-km/ab.", SERV_1: "posti/100 bambini", SERV_2: "punti",
-    SERV_3: "bambini/pediatra", LIB_1: "per 10.000 ab.", LIB_2: "per 100.000 ab.", LIB_3: "per 100.000 ab.",
+    SIC_1: "per 100.000 bambini", SIC_2: "anni", SIC_3: "% di misurazioni", URB_1: "m²/ab.",
+    URB_2: "km/100 km²", URB_3: "posti-km/ab.", SER_1: "posti/100 bambini", SER_2: "punti",
+    SER_3: "bambini/pediatra", LIB_1: "per 10.000 ab.", LIB_2: "per 100.000 ab.", LIB_3: "per 100.000 ab.",
   };
-  const fmtVal = (c, v) => (["URB_3", "SERV_3"].includes(c) ? f0(v) : f1(v));
+  const fmtVal = (c, v) => (["URB_3", "SER_3"].includes(c) ? f0(v) : f1(v));
   const segno = v => (v >= 0 ? "+" : "−") + f1(Math.abs(v));
   const colDiv = d3.scaleDiverging([88, 100, 112],
     d3.piecewise(d3.interpolateLab, ["#b8322f", "#eaa79f", "#f0efec", "#9ec5f4", "#1c5cab"])).clamp(true);
@@ -79,46 +79,58 @@
   function indiceAttivo() {
     const link = [...document.querySelectorAll(".indice ul a")];
     const sezioni = link.map(a => document.querySelector(a.getAttribute("href")));
+    // scorre solo la barra dell'indice: scrollIntoView muoverebbe anche la pagina e bloccherebbe la rotellina
+    const barra = document.querySelector(".indice ul");
+    const centra = a => {
+      const r = a.getBoundingClientRect(), b = barra.getBoundingClientRect();
+      barra.scrollLeft += r.left + r.width / 2 - (b.left + b.width / 2);
+    };
     if (!("IntersectionObserver" in window)) return;
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
       link.forEach(a => {
         const on = a.getAttribute("href") === "#" + e.target.id;
         a.classList.toggle("attivo", on);
-        if (on) { a.setAttribute("aria-current", "true"); a.scrollIntoView({ block: "nearest", inline: "nearest" }); }
+        if (on) { a.setAttribute("aria-current", "true"); centra(a); }
         else a.removeAttribute("aria-current");
       });
     }), { rootMargin: "-45% 0px -50% 0px" });
     sezioni.forEach(s => s && io.observe(s));
   }
 
-  /* ================= copertina: referto e tessere ================= */
+  /* ================= copertina: referto e mappa ================= */
   const SIGLA = { "Trentino-Alto Adige": "TAA", "Valle d'Aosta": "VDA", "Umbria": "UMB", "Friuli-Venezia Giulia": "FVG",
     "Emilia-Romagna": "EMR", "Toscana": "TOS", "Marche": "MAR", "Veneto": "VEN", "Lombardia": "LOM", "Sardegna": "SAR",
     "Molise": "MOL", "Abruzzo": "ABR", "Lazio": "LAZ", "Basilicata": "BAS", "Liguria": "LIG", "Piemonte": "PIE",
     "Puglia": "PUG", "Calabria": "CAL", "Sicilia": "SIC", "Campania": "CAM" };
-  const CLASSE_FASCIA = { sotto: "sotto", "in linea": "linea", sopra: "sopra" };
   function copertina() {
     const primo = ORDINATE[0], ultimo = ORDINATE[ORDINATE.length - 1];
     const conta = f => REG.filter(r => r.fascia === f).length;
     $("ref-esito").textContent = `${f1(primo.itami - ultimo.itami)} punti tra la prima regione (${primo.nome}) e l'ultima (${ultimo.nome}); ` +
       `${conta("sopra")} regioni sopra la media, ${conta("in linea")} in linea, ${conta("sotto")} sotto.`;
-    const fila = $("tessere");
-    ORDINATE.forEach(r => {
-      const a = document.createElement("a");
-      a.href = "#quadro"; a.className = "tessera " + CLASSE_FASCIA[r.fascia]; a.dataset.key = r.key;
-      a.title = `${r.rank}ª ${r.nome}: ${f1(r.itami)}`;
-      a.setAttribute("aria-label", `${r.rank}ª, ${r.nome}, punteggio ${f1(r.itami)}`);
-      a.innerHTML = `<b>${r.rank}</b><span>${SIGLA[r.nome] || r.nome.slice(0, 3).toUpperCase()}</span>`;
-      a.addEventListener("click", () => seleziona(r.key, "copertina"));
-      fila.appendChild(a);
-    });
+    // mappa: un clic seleziona la regione e porta alla mappa interattiva della sezione 02
+    const W = 560, geo = D.geo;
+    const proj = d3.geoIdentity().reflectY(true).fitWidth(W - 4, geo);
+    const [[, y0], [, y1]] = d3.geoPath(proj).bounds(geo);
+    const H = Math.ceil(y1 - y0 + 4);
+    proj.fitExtent([[2, 2], [W - 2, H - 2]], geo);
+    const path = d3.geoPath(proj), perPos = f => PER_KEY.get(f.properties.key);
+    const testo = r => `${r.nome}: ${f1(r.itami)}, ${r.rank}ª su 20`;
+    const voci = d3.select("#cop-mappa").append("svg").attr("viewBox", `0 0 ${W} ${H}`)
+      .attr("role", "group").attr("aria-label", "Mappa delle 20 regioni colorate per punteggio di accoglienza")
+      .selectAll("a").data(geo.features.slice().sort((a, b) => perPos(a).rank - perPos(b).rank)).join("a")
+      .attr("href", "#quadro").attr("aria-label", f => testo(perPos(f)))
+      .on("click", (ev, f) => seleziona(f.properties.key, "copertina"))
+      // la regione attiva passa in primo piano, altrimenti le vicine ne coprono il bordo
+      .on("pointerenter", function () { if (this.nextSibling) this.parentNode.appendChild(this); });
+    voci.append("path").attr("d", path).attr("fill", f => HEX_FASCIA[perPos(f).fascia]);
+    voci.append("title").text(f => testo(perPos(f)));
   }
 
   /* ================= 01 sintesi ================= */
   function sintesi() {
     const primo = ORDINATE[0], ultimo = ORDINATE[ORDINATE.length - 1];
-    const sottoNidi = REG.filter(r => r.valori.SERV_1 < D.riferimenti.nidi_ue_2010);
+    const sottoNidi = REG.filter(r => r.valori.SER_1 < D.riferimenti.nidi_ue_2010);
     const tutteMezzogiorno = sottoNidi.every(r => r.area === "Mezzogiorno");
     const deboli = REG.filter(r => d3.min(IND, i => r.z[i.codice]) < 90);
     const tuttiSopra = REG.filter(r => d3.min(IND, i => r.z[i.codice]) >= 100).length;
@@ -136,7 +148,7 @@
     const sopraCN = sopra.every(r => r.area !== "Mezzogiorno");
     $("lead-quadro").innerHTML = `Le ${sopra.length} regioni sopra la media sono ${sopraCN ? "tutte del Centro-Nord" : "in prevalenza del Centro-Nord"}. ` +
       `Ma Piemonte (${PER_KEY.get("piemon").rank}ª) e Liguria (${PER_KEY.get("liguri").rank}ª) sono sotto la media, mentre Molise e Sardegna sono in linea. ` +
-      `<strong>Passi il mouse su una regione, o la tocchi: qui compaiono punteggio, punto di forza e priorità.</strong>`;
+      `<strong>Passi il mouse su una regione, o la selezioni: qui compaiono punteggio, punto di forza e priorità.</strong>`;
   }
 
   /* ================= 02 mappa interattiva ================= */
@@ -235,7 +247,7 @@
     [...$("righe").children].forEach(b => b.setAttribute("aria-pressed", b.dataset.key === stato.sel ? "true" : "false"));
   }
 
-  /* ================= 04 scheda regionale ================= */
+  /* ================= 03 scheda regionale ================= */
   class Scheda {
     constructor(el) {
       const fig = d3.select(el).append("figure").attr("class", "figura").style("margin", 0);
@@ -313,7 +325,7 @@
     document.querySelectorAll(".di-regione").forEach(e => { e.textContent = di(r); });
   }
 
-  /* ================= 05 confronto tra due regioni ================= */
+  /* ================= 04 confronto tra due regioni ================= */
   class Confronto {
     constructor(el) {
       const fig = d3.select(el).append("figure").attr("class", "figura").style("margin", 0);
@@ -417,7 +429,7 @@
     $("cfr-sintesi").innerHTML = testo;
   }
 
-  /* ================= 07 tabella ordinabile + CSV ================= */
+  /* ================= 04 tabella ordinabile + CSV ================= */
   function tabella() {
     const cols = [
       { k: "nome", t: "Regione", v: r => r.nome, f: v => v },
@@ -454,34 +466,7 @@
     });
   }
 
-  /* ================= 08 slope chart della correzione ================= */
-  function slope(el) {
-    const area = d3.select(el).select(".area");
-    const b = area.node().getBoundingClientRect();
-    const w = Math.max(300, b.width), h = Math.max(380, b.height);
-    area.selectAll("*").remove();
-    const stretto = w < 420;
-    const m = { t: 30, r: stretto ? 110 : 150, b: 10, l: stretto ? 110 : 150 };
-    const svg = area.append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img")
-      .attr("aria-label", "Confronto tra classifica originale e classifica corretta");
-    const y = d3.scalePoint().domain(d3.range(1, 21)).range([m.t, h - m.b]);
-    const x0 = m.l, x1 = w - m.r;
-    const sposta = r => Math.abs(r.rank - r.rank_originale) >= 3;
-    const col = r => r.key === stato.sel ? "var(--ambra)" : sposta(r) ? "var(--evidenza)" : "var(--serie-tenue)";
-    svg.append("text").attr("x", x0).attr("y", 12).attr("text-anchor", "middle").attr("class", "etichetta-forte").text("Originale");
-    svg.append("text").attr("x", x1).attr("y", 12).attr("text-anchor", "middle").attr("class", "etichetta-forte").text("Corretta");
-    const g = svg.append("g").selectAll("g").data(REG.slice().sort((a, c) => (a.key === stato.sel) - (c.key === stato.sel))).join("g");
-    g.append("line").attr("x1", x0).attr("x2", x1).attr("y1", r => y(r.rank_originale)).attr("y2", r => y(r.rank))
-      .attr("stroke", col).attr("stroke-width", r => sposta(r) || r.key === stato.sel ? 2.5 : 1.5);
-    g.append("circle").attr("cx", x0).attr("cy", r => y(r.rank_originale)).attr("r", 4).attr("fill", col);
-    g.append("circle").attr("cx", x1).attr("cy", r => y(r.rank)).attr("r", 4).attr("fill", col);
-    const nm = r => stretto ? r.nome.replace("Trentino-Alto Adige", "Trentino-A.A.").replace("Friuli-Venezia Giulia", "Friuli-V.G.").replace("Emilia-Romagna", "Emilia-R.") : r.nome;
-    g.append("text").attr("x", x0 - 10).attr("y", r => y(r.rank_originale)).attr("dy", "0.35em").attr("text-anchor", "end")
-      .attr("class", r => sposta(r) || r.key === stato.sel ? "etichetta-forte" : null).style("font-size", "11px").text(r => `${r.rank_originale}. ${nm(r)}`);
-    g.append("text").attr("x", x1 + 10).attr("y", r => y(r.rank)).attr("dy", "0.35em")
-      .attr("class", r => sposta(r) || r.key === stato.sel ? "etichetta-forte" : null).style("font-size", "11px").text(r => `${r.rank}. ${nm(r)}`);
-  }
-  /* ================= 08 metodo: media contro ITAMI ================= */
+  /* ================= 04 metodo: media contro ITAMI ================= */
   const mi = { ord: "itami" };
   const perMedia = REG.slice().sort((a, b) => b.media - a.media);
   perMedia.forEach((r, i) => { r.rankMedia = i + 1; });
@@ -527,7 +512,8 @@
       ? "<strong>Ordinate per media.</strong> Passi al punteggio ITAMI per vedere l'effetto dello squilibrio. "
       : "<strong>Ordinate per punteggio ITAMI.</strong> ") +
       `Passando dalla sola media all'ITAMI salgono ${elenco(salgono)}; scendono ${elenco(scendono)}, che hanno punteggi più disomogenei.` +
-      (fermi ? " Le prime tre e le ultime tre regioni restano al loro posto." : "");
+      (fermi ? " Le prime tre e le ultime tre regioni restano al loro posto." : "") +
+      (perMedia[0].rank !== 1 ? ` In testa c'è ${ORDINATE[0].nome}, davanti a ${perMedia[0].nome}, prima per media ma più squilibrata.` : "");
   }
 
   /* ================= selezione condivisa ================= */
@@ -542,14 +528,46 @@
     if (grafici) disegnaGrafici();
     if (origine) registraKPI("selezione-" + origine, key);
   }
+  // i grafici degli approfondimenti si disegnano solo a riquadro aperto: da chiusi non hanno misure
+  const PANNELLI = {
+    squilibri: () => grafici.heat.update({ step: 0, sel: stato.sel }),
+    confronto: () => grafici.confronto.update(),
+    programmazione: () => grafici.zoom.forEach(z => z.update({ step: 0, sel: stato.sel })),
+    metodo: () => mediaItami(),
+  };
   function disegnaGrafici() {
-    grafici.heat.update({ step: 0, sel: stato.sel });
     grafici.scheda.update(stato.sel);
-    grafici.zoom.forEach(z => z.update({ step: 0, sel: stato.sel }));
-    grafici.confronto.update(); testiConfronto();
-    slope("#d-slope");
-    mediaItami();
+    testiConfronto();
     if (tabella.ridisegna) tabella.ridisegna();
+    Object.keys(PANNELLI).forEach(id => { if ($(id).open) PANNELLI[id](); });
+  }
+  function approfondimenti() {
+    const apri = id => {
+      const d = id && $(id);
+      if (!d || !d.matches("details.appr")) return null;
+      d.open = true;
+      return d;
+    };
+    document.querySelectorAll("details.appr").forEach(d => {
+      d.addEventListener("toggle", () => {
+        if (!d.open) return;
+        if (PANNELLI[d.id]) PANNELLI[d.id]();
+        registraKPI("apre-approfondimento", d.id);
+      });
+      d.querySelector(".appr-chiudi").addEventListener("click", () => {
+        d.open = false;
+        d.querySelector("summary").focus({ preventScroll: true });
+        d.scrollIntoView({ block: "start", behavior: "instant" });
+      });
+    });
+    // un link a un approfondimento lo apre prima che la pagina ci arrivi
+    document.addEventListener("click", ev => {
+      const a = ev.target.closest && ev.target.closest('a[href^="#"]');
+      if (a) apri(a.getAttribute("href").slice(1));
+    });
+    window.addEventListener("hashchange", () => apri(location.hash.slice(1)));
+    const d = apri(location.hash.slice(1));
+    if (d) d.scrollIntoView({ block: "start", behavior: "instant" });
   }
 
   /* ================= avvio ================= */
@@ -575,7 +593,7 @@
       confronto: new Confronto("#d-confronto"),
       zoom: [
         new G.Zoom("#d-nido", {
-          codice: "SERV_1", forma: "punti", ordine: "desc", dominio: [0, 55],
+          codice: "SER_1", forma: "punti", ordine: "desc", dominio: [0, 55],
           titolo: "Nidi: 7 regioni del Mezzogiorno sotto l'obiettivo UE",
           sottotitolo: "Posti ogni 100 bambini di 0-2 anni, 2023",
           fonte: "Fonte: Istat, nidi e servizi integrativi 2023. Obiettivi UE: 33% (2002), 45% al 2030 (2022).",
@@ -584,12 +602,12 @@
           evidenziaSotto: { step: 0, soglia: 33 },
         }),
         new G.Zoom("#d-pediatra", {
-          codice: "SERV_3", forma: "barre", ordine: "desc", formato: f0,
+          codice: "SER_3", forma: "barre", ordine: "desc", formato: f0,
           titolo: "Pediatri: il carico più alto è in Piemonte",
-          sottotitolo: "Residenti 0-14 anni per pediatra, 2023 (più lunga = peggio)",
+          sottotitolo: "Residenti 0-13 anni per pediatra, 2023 (più lunga = peggio)",
           fonte: "Fonte: Ministero della Salute, Annuario SSN 2023. Media semplice delle regioni.",
-          unitaTip: "bambini 0-14 per pediatra",
-          riferimenti: [{ v: D.medie_regioni.SERV_3, testo: `media ${f0(D.medie_regioni.SERV_3)}`, ancora: "start" }],
+          unitaTip: "bambini 0-13 per pediatra",
+          riferimenti: [{ v: D.medie_regioni.SER_3, testo: `media ${f0(D.medie_regioni.SER_3)}`, ancora: "start" }],
           evidenzia: { 0: ["piemon", "valle "] },
         }),
         new G.Zoom("#d-verde", {
@@ -631,6 +649,8 @@
       catch (e) { $("esito-copia").textContent = urlScheda(); }
       registraKPI("copia-link", stato.sel);
     });
+
+    approfondimenti();
 
     let t, larg = window.innerWidth;
     window.addEventListener("resize", () => {
